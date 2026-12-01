@@ -4,14 +4,16 @@ This is the shape of the codebase and the rules that keep it that way. ESLint en
 
 ## The repository
 
-Bluff is one pnpm workspace with two packages. They live together so a change to the game rules lands in the contract, its tests and the screens that show it in one pull request.
+Bluff is one pnpm workspace with four packages. They live together so a change to the game rules lands in the contract, its tests and the screens that show it in one pull request.
 
 ```
 bluff/
 ├── apps/
-│   └── web/                Next.js app players use
+│   ├── web/                Next.js app players use
+│   └── bot/                the computer player service
 ├── packages/
-│   └── contracts/          Solidity contracts, tests and deploy scripts
+│   ├── contracts/          Solidity contracts, tests and deploy scripts
+│   └── game/               game rules shared by the web app and the computer player
 ├── docs/                   architecture, standards, ADRs, plans, release notes
 ├── scripts/                repository checks: comments, copy, preflight
 └── .github/                CI, Dependabot, issue and pull request templates

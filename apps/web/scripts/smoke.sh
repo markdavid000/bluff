@@ -18,7 +18,7 @@ done
 
 FAILED=0
 HEADERS="$(curl -s -D - -o /dev/null --max-time 30 "$BASE/sign-in" | tr -d '\r')"
-for header in "strict-transport-security: max-age=63072000; includeSubDomains" "x-content-type-options: nosniff" "referrer-policy: strict-origin-when-cross-origin" "x-frame-options: DENY" "content-security-policy: frame-ancestors 'none'"; do
+for header in "strict-transport-security: max-age=63072000; includeSubDomains" "x-content-type-options: nosniff" "referrer-policy: strict-origin-when-cross-origin" "permissions-policy: camera=(), microphone=(), geolocation=(), browsing-topics=()" "x-frame-options: DENY" "content-security-policy: frame-ancestors 'none'"; do
   if echo "$HEADERS" | grep -qiF "$header"; then echo "header ok: $header"; else echo "header missing: $header"; FAILED=1; fi
 done
 for route in "${OPEN_ROUTES[@]}"; do

@@ -18,10 +18,12 @@ Requires Node.js 24 (see `.nvmrc`) and pnpm (pinned in `package.json`).
 
 ## Repository
 
-| Path                 | Package            | What it is                                   |
-| -------------------- | ------------------ | -------------------------------------------- |
-| `apps/web`           | `@bluff/web`       | The game players use                         |
-| `packages/contracts` | `@bluff/contracts` | The game contracts, tests and deploy scripts |
+| Path                 | Package            | What it is                                    |
+| -------------------- | ------------------ | --------------------------------------------- |
+| `apps/web`           | `@bluff/web`       | The game players use                          |
+| `apps/bot`           | `@bluff/bot`       | The computer player service                   |
+| `packages/contracts` | `@bluff/contracts` | The game contracts, tests and deploy scripts  |
+| `packages/game`      | `@bluff/game`      | Game rules shared by the app and the computer |
 
 ## Read next
 
