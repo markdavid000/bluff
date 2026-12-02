@@ -3,11 +3,13 @@ pnpm-lock.yaml
 coverage
 .worktrees
 apps/web/.next
-apps/web/.open-next
-apps/web/.wrangler
+apps/web/.vercel
 apps/web/next-env.d.ts
+apps/bot/dist
 packages/contracts/artifacts
 packages/contracts/cache
 packages/contracts/types
 packages/contracts/fhevmTemp
 packages/contracts/deployments
+packages/contracts/.openzeppelin
+packages/contracts/exports/abis.ts

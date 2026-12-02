@@ -1,0 +1,30 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0xA020b219e476BFfdcC22b1A47392805e16893E6b",
+  "deployedAt": "2026-11-11T00:00:00.000Z",
+  "chips": "0x4E7B06D78965594eB5EF5414c357ca21E1554491",
+  "dollars": "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0",
+  "contracts": {
+    "Bluff": {
+      "proxy": "0x46B6D765E3F12cB72F6d50f86ea57C436D4AE23e",
+      "implementation": "0x4D3B8FfF05dbF258AE7Ab011289916BFc486BFAB",
+      "version": "1.5.0"
+    },
+    "BluffCashier": {
+      "proxy": "0x4837497FEf56758e1bE765062a1504303bDC5EEe",
+      "implementation": "0xA10e003BfE989b4651602BC310208461bF96c322",
+      "version": "1.1.0"
+    },
+    "ChipFaucet": {
+      "proxy": "0xfdB752Cc6cCaDc15fD858E8d8011B1dd75f2A2DC",
+      "implementation": "0x1E16DD83Ac787FeB6F5998900EbB5E05907D9C85",
+      "version": "1.2.0"
+    },
+    "BluffInvites": {
+      "proxy": "0x5bACDa7BACa6f67754122F49b59B404471C3F140",
+      "implementation": "0x7a9637Be08c5E8002B38db785F3F4DE0F809975B",
+      "version": "1.0.0"
+    }
+  }
+}

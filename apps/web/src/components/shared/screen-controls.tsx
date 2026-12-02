@@ -1,0 +1,153 @@
+"use client";
+
+import { cn } from "cn";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useBoardSetting } from "@/hooks/use-board-setting";
+import { useScreenControls } from "@/hooks/use-screen-controls";
+import {
+  BOARD_CHOICES,
+  type BoardSetting,
+  MUSIC_TRACKS,
+  type MusicTrack,
+} from "@/lib/settings-store";
+import { ActionButton } from "./action-button";
+import { sharedCopy } from "./copy";
+import { GameIcon, type GameIconName } from "./game-icon";
+
+const MENU =
+  "min-w-64 rounded-xl border-2 border-toast-edge bg-toast p-2 text-toast-foreground shadow-[0_5px_0_0_var(--color-toast-edge),0_16px_24px_-10px_rgb(0_0_0/0.55)]";
+
+const ITEM =
+  "cursor-pointer rounded-lg py-2.5 pr-4 pl-11 font-game text-lg tracking-wide focus:bg-accent focus:text-accent-foreground [&>span:first-child]:left-3";
+
+function ControlTile({
+  icon,
+  on,
+  label,
+  onPress,
+  ...props
+}: {
+  icon: GameIconName;
+  on: boolean;
+  label: string;
+  onPress?: () => void;
+}) {
+  return (
+    <ActionButton
+      {...props}
+      tone="quiet"
+      size="small"
+      icon={icon}
+      aria-pressed={onPress ? on : undefined}
+      onClick={onPress}
+      className={cn("aspect-square px-2", on ? "" : "opacity-60 grayscale")}
+    >
+      <span className="sr-only">{label}</span>
+    </ActionButton>
+  );
+}
+
+function BoardChoice() {
+  const { board, choose } = useBoardSetting();
+  return (
+    <DropdownMenuRadioGroup value={board} onValueChange={(value) => choose(value as BoardSetting)}>
+      {BOARD_CHOICES.map((choice) => (
+        <DropdownMenuRadioItem
+          key={choice}
+          value={choice}
+          className={ITEM}
+          indicator={<GameIcon name="tick" size={24} />}
+        >
+          {sharedCopy.boardChoices[choice]}
+        </DropdownMenuRadioItem>
+      ))}
+    </DropdownMenuRadioGroup>
+  );
+}
+
+export function ScreenControls({ className }: { className?: string }) {
+  const controls = useScreenControls();
+  return (
+    <div
+      role="group"
+      aria-label={sharedCopy.screenControls}
+      className={cn("flex gap-2", className)}
+    >
+      <ControlTile
+        icon={controls.night ? "moon" : "sun"}
+        on={controls.night}
+        label={sharedCopy.nightMode}
+        onPress={controls.toggleTheme}
+      />
+      <ControlTile
+        icon="headphone"
+        on={controls.sounds}
+        label={sharedCopy.soundEffects}
+        onPress={controls.toggleSounds}
+      />
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <ControlTile icon="music" on={controls.music} label={sharedCopy.chooseMusic} />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className={MENU}>
+          <DropdownMenuLabel className="px-3 pb-1 font-game text-base opacity-85">
+            {sharedCopy.chooseMusic}
+          </DropdownMenuLabel>
+          <DropdownMenuRadioGroup
+            value={controls.musicTrack}
+            onValueChange={(value) => controls.chooseMusic(value as MusicTrack)}
+          >
+            {MUSIC_TRACKS.map((track) => (
+              <DropdownMenuRadioItem
+                key={track}
+                value={track}
+                className={ITEM}
+                indicator={<GameIcon name="music" size={24} />}
+              >
+                {sharedCopy.musicChoices[track]}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+          <DropdownMenuSeparator className="bg-toast-foreground/20" />
+          <DropdownMenuCheckboxItem
+            checked={controls.music}
+            onCheckedChange={controls.toggleMusic}
+            className={ITEM}
+            indicator={<GameIcon name="tick" size={24} />}
+          >
+            {sharedCopy.musicPlaying}
+          </DropdownMenuCheckboxItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <ControlTile icon="setting" on label={sharedCopy.settings} />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className={MENU}>
+          <DropdownMenuLabel className="px-3 pb-1 font-game text-base opacity-85">
+            {sharedCopy.board}
+          </DropdownMenuLabel>
+          <BoardChoice />
+          <DropdownMenuSeparator className="bg-toast-foreground/20" />
+          <DropdownMenuCheckboxItem
+            checked={controls.calm}
+            onCheckedChange={controls.toggleCalm}
+            className={ITEM}
+            indicator={<GameIcon name="tick" size={24} />}
+          >
+            {sharedCopy.calmMotion}
+          </DropdownMenuCheckboxItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}

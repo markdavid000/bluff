@@ -18,21 +18,25 @@ Requires Node.js 24 (see `.nvmrc`) and pnpm (pinned in `package.json`).
 
 ## Repository
 
-| Path                 | Package            | What it is                                   |
-| -------------------- | ------------------ | -------------------------------------------- |
-| `apps/web`           | `@bluff/web`       | The game players use                         |
-| `packages/contracts` | `@bluff/contracts` | The game contracts, tests and deploy scripts |
+| Path                 | Package            | What it is                                    |
+| -------------------- | ------------------ | --------------------------------------------- |
+| `apps/web`           | `@bluff/web`       | The game players use                          |
+| `apps/bot`           | `@bluff/bot`       | The computer player service                   |
+| `packages/contracts` | `@bluff/contracts` | The game contracts, tests and deploy scripts  |
+| `packages/game`      | `@bluff/game`      | Game rules shared by the app and the computer |
 
 ## Read next
 
-| Document                                                         | For                                               |
-| ---------------------------------------------------------------- | ------------------------------------------------- |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md)                             | Setup, scripts, branches, commits, pull requests  |
-| [`docs/engineering-standards.md`](docs/engineering-standards.md) | The coding bar                                    |
-| [`docs/architecture.md`](docs/architecture.md)                   | Packages, layers and import rules                 |
-| [`AGENTS.md`](AGENTS.md)                                         | Rules for AI coding agents                        |
-| [`docs/adr/`](docs/adr/)                                         | Architectural decisions, including the game rules |
-| [`SECURITY.md`](SECURITY.md)                                     | Reporting vulnerabilities                         |
+| Document                                                         | For                                                                       |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [`docs/how-to-play.md`](docs/how-to-play.md)                     | The rules, for players                                                    |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md)                             | Setup, scripts, branches, commits, pull requests                          |
+| [`docs/engineering-standards.md`](docs/engineering-standards.md) | The coding bar                                                            |
+| [`docs/architecture.md`](docs/architecture.md)                   | Packages, layers and import rules                                         |
+| [`docs/contracts.md`](docs/contracts.md)                         | Contract reference: functions, events, errors, encrypted values, upgrades |
+| [`AGENTS.md`](AGENTS.md)                                         | Rules for AI coding agents                                                |
+| [`docs/adr/`](docs/adr/)                                         | Architectural decisions, including the game rules                         |
+| [`SECURITY.md`](SECURITY.md)                                     | Reporting vulnerabilities                                                 |
 
 ## Stack
 
@@ -46,5 +50,5 @@ Requires Node.js 24 (see `.nvmrc`) and pnpm (pinned in `package.json`).
 | Tests           | Vitest and Testing Library; Hardhat with the FHEVM mock                               |
 | Quality         | ESLint with architecture boundaries, solhint, Prettier, knip, comment and copy checks |
 | Git hooks       | Lefthook, commitlint                                                                  |
-| Hosting         | Cloudflare Workers via OpenNext; contracts on Sepolia                                 |
+| Hosting         | Vercel; contracts on Sepolia                                                          |
 | Package manager | pnpm workspaces                                                                       |

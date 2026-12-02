@@ -10,6 +10,14 @@ step() {
   echo -e "\n${BLUE}[$1] $2${NC}"
 }
 
+WANTED_NODE="$(tr -d 'v[:space:]' < .nvmrc)"
+RUNNING_NODE="$(node -p 'process.versions.node.split(".")[0]')"
+if [ "$RUNNING_NODE" != "$WANTED_NODE" ]; then
+  echo "This project runs on Node $WANTED_NODE (see .nvmrc), but this is Node $RUNNING_NODE." >&2
+  echo "Run it through pnpm, which uses the Node set in package.json, or switch to Node $WANTED_NODE." >&2
+  exit 1
+fi
+
 step "1/10" "Format"
 pnpm format:check
 
@@ -35,15 +43,16 @@ step "8/10" "Unused files, exports and dependencies"
 pnpm knip
 
 if [ "$MODE" = "--fast" ]; then
-  echo -e "\n${GREEN}Fast preflight passed. The Cloudflare build and Worker smoke test run in CI and in a full preflight.${NC}"
+  echo -e "\n${GREEN}Fast preflight passed. The production build and smoke test run in CI and in a full preflight.${NC}"
   exit 0
 fi
 
-step "9/10" "Cloudflare build (clean)"
-rm -rf apps/web/.next apps/web/.open-next
-pnpm --filter @bluff/web build:cloudflare
+step "9/10" "Production build (clean)"
+rm -rf apps/web/.next
+pnpm build
 
-step "10/10" "Worker smoke test (Workers runtime)"
-pnpm --filter @bluff/web smoke:worker
+step "10/10" "Smoke test (production server)"
+pnpm --filter @bluff/web smoke
+pnpm --filter @bluff/bot smoke
 
 echo -e "\n${GREEN}All preflight gates passed.${NC}"

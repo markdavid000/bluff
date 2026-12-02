@@ -114,6 +114,7 @@ How to write one:
 - Live updates come from contract events: the feature hook watches the events that change its data and writes the new state with `setQueryData`. A slow `refetchInterval` stays on as a fallback for missed events.
 - Data already on screen stays on screen while it refreshes (`placeholderData: keepPreviousData`). Skeletons show only on first load.
 - Decrypted values (a player's own dice) live only in memory, in the Zama SDK's cache. They are never written to `localStorage`, a URL or a log.
+- Every user or public decryption retries every 2 seconds for up to 30 seconds. Zama's gateway reads a copy of the access list that lags Sepolia by about ten blocks, so a decryption sent straight after a transaction can fail before it syncs. The retry lives in the shared decryption hook and stays inside the action's `waiting` status; players never see the transient failure.
 - Contract addresses and ABIs come from `@bluff/contracts`. No address is typed by hand anywhere else.
 - Environment variables are read in one typed module in `src/config/`, never with `process.env.X` scattered across files.
 
@@ -154,12 +155,15 @@ Toasts go through one `notify` module in `src/lib/`. No feature calls the toast 
 | `loading` | until the action ends, then becomes the result      | an action the player started                                   |
 | `success` | about 3 seconds                                     | an action finished                                             |
 | `info`    | about 4 seconds                                     | something the player should know, including a cancelled action |
-| `error`   | until dismissed; offers **Try again** when possible | an action failed                                               |
+| `error`   | about 6 seconds; offers **Try again** when possible | an action failed, or a form needs something before it can send |
 
 - One toast per action, updated in place by id. Never a new toast per status.
 - At most three toasts visible. Duplicates collapse into one.
-- A problem tied to one input (an invalid bid) shows next to that input, not as a toast.
-- Things the player can already see change on screen (an opponent's bid) do not also get a toast.
+- A problem with what the player typed or chose is a short `error` toast that says what to do next ("Type a number of chips, like 25"), never what they did wrong, and never red text under the field. The field is marked `aria-invalid` until the player changes it.
+- Every countdown pauses while the pointer rests on a toast and carries on when it leaves. There is no visible timer bar.
+- Every bid gets a short `info` toast naming who bid what ("Sly Fox bid 4 × five"), so a player never misses a move while looking away. A newer bid replaces the older toast instead of stacking.
+- A bluff call tells each player what it means for them: the accused sees "Kola says you are bluffing!", and everyone else sees "Kola called Sly Fox's bluff on 4 × five". The talking drum plays with it.
+- Other changes the player can already see on screen (a die count, the turn moving) do not also get a toast.
 
 ### Errors
 
@@ -192,11 +196,16 @@ Bluff is for everyone, not only people who know crypto. Player-facing text descr
 
 - Solidity `0.8.27`, `evmVersion: cancun`, optimizer on. Pragma `^0.8.24`.
 - One contract per file. Layout inside a contract, in order: type declarations, constants, immutables, state, events, errors, modifiers, constructor, external, public, internal, private functions, views last within each group.
+- Never name a function after a JavaScript `Object.prototype` member (`valueOf`, `toString`, `constructor`, `hasOwnProperty`): ethers resolves those names to the built-in, not the contract function.
 - Names: contracts and libraries in PascalCase, functions and variables in camelCase, constants in UPPER_SNAKE_CASE, private and internal state prefixed with `_`, events in past tense (`BidPlaced`), errors describe the failure (`BidNotHigher`).
 - Custom errors only, never revert strings (solhint: `custom-errors`).
 - Every state change emits an event. The app depends on events for live updates.
 - Checks, effects, interactions. External calls come last.
 - No `console.log` in contracts (solhint: `no-console`).
+- Upgradeable contracts keep all state in one ERC-7201 namespaced struct (`bluff.storage.<Contract>`), reached through a private `_get<Contract>Storage()` accessor. This accessor is the only place inline assembly is allowed. Never declare plain state variables in an upgradeable contract.
+- Each implementation's constructor only calls `_disableInitializers()`. `initialize` sets everything, including the Zama coprocessor config with `FHE.setCoprocessor(ZamaConfig.getEthereumCoprocessorConfig())`, because `ZamaEthereumConfig`'s constructor never runs for a proxy.
+- Every upgrade bumps `version()` and adds a reinitializer only when new state needs setting.
+- Line length is Prettier's (120 columns for Solidity).
 
 ### FHE rules
 
@@ -211,15 +220,18 @@ Bluff is for everyone, not only people who know crypto. Player-facing text descr
 ### Contract tests
 
 - Every external function has tests for its success path and **every** revert path.
+- Line coverage of `contracts/` (outside `mocks/`) stays at 95% or more and branch coverage at 90% or more (`pnpm --filter @bluff/contracts coverage:check`, in CI).
+- Slither runs in CI and fails on any finding of medium severity or higher.
+- CI checks every contract's storage layout against the version deployed on Sepolia (`validate-layout:sepolia`, reading `.openzeppelin/sepolia.json`).
 - Tests run against the FHEVM mock (`fhevm.isMock`). Encrypted values are checked by decrypting them in the test with the right signer, and access is checked by proving the wrong signer cannot.
-- Fixtures deploy fresh contracts for each test. No test depends on another's state.
+- Fixtures deploy fresh contracts for each test by calling the fixture directly. Do not use `loadFixture`: its snapshot reverts leave the FHEVM mock coprocessor ahead of the chain, which fails later decryptions with an invalid block range. No test depends on another's state.
 - Sepolia tests live in `test/sepolia/` and run on demand, not in CI.
 
 ## Styling and UI kit
 
 - Tailwind CSS v4 only, configured in `apps/web/src/app/globals.css`. No CSS-in-JS, no inline `style` except for values computed at runtime.
 - Use theme tokens (`bg-background`, `text-muted-foreground`, `text-success`), never raw colour values in components. Change the palette in `globals.css`, in one place.
-- Merge classes with `cn` from `@/lib/utils`. Never concatenate class strings by hand.
+- Merge classes with `cn` from the `cn` package (shadcn's class merger, which current shadcn components import). Never concatenate class strings by hand.
 - Variants use `cva`, defined once beside the component.
 - UI primitives come from shadcn (`pnpm dlx shadcn@latest add <name>`). Add a component the day a feature uses it, not before. Generated components may be edited; record why in the PR.
 - Motion animates `transform` and `opacity` only and respects `prefers-reduced-motion`.
@@ -235,6 +247,7 @@ There is no Lighthouse gate in CI, but the page must still feel instant on a mid
 - Heavy client code (animation-heavy sections, the dice roll) loads with `next/dynamic` or after interaction.
 - The system font stack is the default. A web font goes through `next/font` with `display: "swap"`.
 - Images through `next/image` with explicit `width`/`height` or `fill` plus `sizes`.
+- App modules never rely on being imported for side effects; only CSS is listed in `apps/web/package.json`'s `sideEffects`. That lets the bundler drop unused exports, so the landing page doesn't pay for the game code it never runs ([ADR](adr/ADR-2026-11-24-landing-weight.md)). The smoke test fails if the landing page's first-load JavaScript passes 400 KB gzipped.
 
 ## Accessibility
 
@@ -272,7 +285,7 @@ This codebase has no comments. None, from anyone.
 - Code says what it does through names and structure. If code seems to need a comment, rename or restructure it.
 - A reason worth recording goes in the pull request description, an ADR or `docs/`.
 - No tool directives either (`eslint-disable`, `@ts-expect-error`). Fix the code.
-- The only exceptions are machine-required lines: the Solidity licence line (`// SPDX-License-Identifier`) and generated files.
+- The only exceptions are machine-read lines: the Solidity licence line (`// SPDX-License-Identifier`), generated files, and the two annotations OpenZeppelin's upgrade checker reads, exactly as `/// @custom:storage-location erc7201:<namespace>` and `/// @custom:oz-upgrades-unsafe-allow constructor`.
 
 `pnpm comments:check` (`scripts/check-comments.mjs`) runs on every commit and in CI and rejects every other comment.
 
@@ -298,9 +311,9 @@ The codebase holds only what it uses. Every package, file, export and config ent
 
 ## Security
 
-- No secrets in the repository. `.env*` and `.dev.vars` are git-ignored; gitleaks runs in CI.
+- No secrets in the repository. `.env*` files are git-ignored; gitleaks runs in CI.
 - The deployer mnemonic and RPC keys live in Hardhat's encrypted variables (`npx hardhat vars set`), never in a file.
-- Secrets for the web app live in Cloudflare. A secret never gets a `NEXT_PUBLIC_` prefix.
+- Secrets for the web app live in Vercel environment variables. A secret never gets a `NEXT_PUBLIC_` prefix.
 - Never render user input as HTML. No `dangerouslySetInnerHTML`.
 - The contract treats every caller as hostile: check turn order, table membership and state on every call.
 - Run `pnpm audit` before adding a dependency with a large install tree.
