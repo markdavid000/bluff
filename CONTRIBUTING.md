@@ -50,7 +50,7 @@ git clone <repository url>
 cd bluff
 pnpm install          # installs both packages and the Git hooks through Lefthook
 pnpm compile          # compiles the contracts and generates their types
-pnpm dev              # http://localhost:3000
+pnpm dev --port 3002  # http://localhost:3002, the local address on every allowed list
 ```
 
 To check the production build locally, run `pnpm build` and then `pnpm --filter @bluff/web start`.
