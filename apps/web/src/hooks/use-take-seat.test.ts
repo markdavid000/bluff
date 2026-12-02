@@ -45,6 +45,12 @@ function gaveUp(): Error {
   return error;
 }
 
+function privyTimedOut(): Error {
+  return Object.assign(new Error("The request timed out. Please try again."), {
+    code: "request_timeout",
+  });
+}
+
 function joined(id: bigint, player: string, address: string = contracts.bluff) {
   return {
     address,
@@ -188,6 +194,19 @@ describe("useTakeSeat", () => {
       await vi.advanceTimersByTimeAsync(SEAT_RECHECK_MS * 2);
       await expect(seated).resolves.toBe(13n);
       expect(seatOnChain).toHaveBeenCalledWith("tableOf", [ME]);
+    });
+
+    it("finds the new table when the wallet service gave up after its own time limit", async () => {
+      vi.useFakeTimers();
+      sendMove.mockRejectedValue(privyTimedOut());
+      seatOnChain.mockResolvedValue(13n);
+      const { result } = renderHook(() => useTakeSeat());
+      const seated = result.current(
+        { kind: "create", seatCount: 2, buyIn: 0n, isPrivate: false },
+        vi.fn()
+      );
+      await vi.advanceTimersByTimeAsync(SEAT_RECHECK_MS);
+      await expect(seated).resolves.toBe(13n);
     });
 
     it("finds the joined table, and only that one", async () => {
