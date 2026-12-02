@@ -477,17 +477,10 @@ Every legal bid is on screen at once, and nothing illegal can be chosen.
   - `avatarOf(address)`, where 0 means "not chosen" and the app falls back to a face picked from the address;
   - the `AvatarSet(player, avatar)` event and the `InvalidAvatar(avatar)` error.
 
-  The same upgrade stores uploaded pictures (section 7, "Avatar uploads"): `setAvatarImage(string cid)` saves an IPFS content id of at most 100 characters and clears the preset; `avatarOf` returns both, as `(uint8 preset, string cid)`; `AvatarSet(player, preset, cid)` covers both. One upgrade, not two.
+  The same upgrade stores uploaded pictures (section 11, "Avatar uploads"): `setAvatarImage(string cid)` saves an IPFS content id of at most 100 characters and clears the preset; `avatarOf` returns both, as `(uint8 preset, string cid)`; `AvatarSet(player, preset, cid)` covers both. One upgrade, not two.
 
   Hardhat tests cover setting, changing, rejecting 0 and 13, an empty or overlong content id, the event, and an upgrade from 1.0.0 that keeps every nickname and claim time. The upgrade runs through `upgrade:sepolia` after `validate-layout` passes, with `docs/contracts.md` updated. It ships in PR 2, before the profile page uses it.
 
-- **Avatar uploads** (PR 9, near the end):
-  - Every player starts with one of the 12 African preset faces. **Upload your own picture** on `/profile` replaces it.
-  - The browser crops the photo square, shrinks it to 256 × 256 and saves it as WebP under 100 KB, so uploads are quick on mobile data.
-  - The upload goes to Pinata (IPFS) through a one-time upload link. A route handler, `app/api/avatar-upload/route.ts`, makes that link with a server-only `PINATA_JWT`, after checking the request's signed message proves the address. The secret never reaches the browser.
-  - The returned content id is saved with `setAvatarImage`. Pictures load through Pinata's gateway, sized for the seat.
-  - Before uploading, the player reads: "Your picture will be public, and copies may stay online even if you change it later." They must tick a box to continue.
-  - A **Report picture** action on other players' seats opens an email to the project with the content id. The owner unpins reported pictures in Pinata and adds the content id to `src/config/hidden-avatars.ts`, so the app shows the preset face instead.
 - **Every page shares the look:** the pattern frame, raised tiles and cards, the icon set, and the board peeking at the bottom on pages without a game (`/play`, `/profile`, `/fairness`, `/how-to-play`).
 
 ### Design tokens
@@ -617,19 +610,17 @@ Each pull request is usable on its own and goes through `pnpm preflight` and a m
 | 5   | The game on the 3D board: own dice with cup shake and throw, bid panel and marker, call, reveal, round result, timeouts, game clock, results, Play again; the CSS fallback board; keeper for reveals and timeouts                                                                                                                                                                              | A full game, start to finish                                     |
 | 6   | Watching, `/fairness`, `/how-to-play`, the landing page with the tumbling die and tilting cards, metadata                                                                                                                                                                                                                                                                                      | Anyone can watch and learn why it is fair                        |
 | 10  | The profile and game history ([ADR](../adr/ADR-2026-11-16-profile-and-game-history.md)): change name and face from the header, `/history` with each game's details, `Bluff` 1.4.0 recording each player's games                                                                                                                                                                                | Players can fix their profile and look back at their games       |
-| 8   | The computer player: `apps/bot`, `packages/game`, Quick game and "Play the computer instead" in the lobby, the Computer badge, the Railway deploy                                                                                                                                                                                                                                              | Anyone can play alone, straight away                             |
-| 9   | Avatar uploads: cropping, the upload route, Pinata, the public-picture notice, Report picture, hidden pictures                                                                                                                                                                                                                                                                                 | Players can use their own picture                                |
+| 8   | The computer player: `apps/bot`, `packages/game`, Quick game and "Play the computer instead" in the lobby, the Computer badge, the Fly.io deploy                                                                                                                                                                                                                                               | Anyone can play alone, straight away                             |
 | 7   | Playtests and polish: timed 2, 3 and 4-player games, accessibility pass, reduced motion, budgets measured on a mid-range Android phone, final sounds, error copy review                                                                                                                                                                                                                        | Ready for the demo video                                         |
 
-Target: PR 0 approved by 2026-11-16, PRs 1 to 4 by 2026-11-23, PR 5 by 2026-11-29, PR 10 (profile and history) by 2026-12-01, PR 8 (the computer) by 2026-12-04, PR 6 by 2026-12-06, PR 9 (uploads) by 2026-12-08, and PR 7 with staging on Vercel by 2026-12-10. That leaves four days before the 2026-12-14 deadline for the video, the X post and fixes. PR 7 is listed last in the table but runs last in time. The look adds about a week; if the schedule slips, the CSS board ships first and the 3D board follows, since both read the same state.
+Target: PR 0 approved by 2026-11-16, PRs 1 to 4 by 2026-11-23, PR 5 by 2026-11-29, PR 10 (profile and history) by 2026-12-01, PR 8 (the computer) by 2026-12-04, PR 6 by 2026-12-06, and PR 7 with staging on Vercel by 2026-12-10. That leaves four days before the 2026-12-14 deadline for the video, the X post and fixes. PR 7 is listed last in the table but runs last in time. The look adds about a week; if the schedule slips, the CSS board ships first and the 3D board follows, since both read the same state.
 
 ### What the maintainer sets up
 
 - **Before PR 1:** a free Alchemy (or Infura) account with a Sepolia key, allowlisted for `localhost:3000` and later the Vercel domains. The key goes in `apps/web/.env.local` as `NEXT_PUBLIC_SEPOLIA_RPC_URL`, never in chat.
 - **Before PR 1:** in Privy's dashboard, `http://localhost:3000` added to allowed origins.
 - **When Vercel returns:** the same two variables in the Vercel project, and the Vercel domains added to both allowlists.
-- **Before PR 8, around 2026-11-28:** a Railway account (the trial needs no card), a bot mnemonic, and test ETH for the bot.
-- **Before PR 9:** a Pinata account and a JWT for `PINATA_JWT`, set in `.env.local` and later in Vercel, never in chat.
+- **Before PR 8, around 2026-11-28:** a Fly.io account ([ADR](../adr/ADR-2026-11-25-computer-on-fly.md)), a bot mnemonic, and test ETH for the bot.
 - **Before submission:** Google's consent screen published to production.
 
 ## 10. The computer player
@@ -672,3 +663,10 @@ Recorded so they aren't lost, and kept out of this plan's schedule:
 - **Pidgin.** A Pidgin version of every `copy.ts`.
 - **Paid tables against the computer.**
 - **Faster rounds** with bids signed off the chain (game flow ADR, "Making games shorter").
+- **Avatar uploads** (was PR 9, cut from the submission on 2026-12-01; `ChipFaucet` 1.2.0 already has `setAvatarImage`):
+  - Every player starts with one of the 12 African preset faces. **Upload your own picture** on `/profile` replaces it.
+  - The browser crops the photo square, shrinks it to 256 × 256 and saves it as WebP under 100 KB, so uploads are quick on mobile data.
+  - The upload goes to Pinata (IPFS) through a one-time upload link. A route handler, `app/api/avatar-upload/route.ts`, makes that link with a server-only `PINATA_JWT`, after checking the request's signed message proves the address. The secret never reaches the browser.
+  - The returned content id is saved with `setAvatarImage`. Pictures load through Pinata's gateway, sized for the seat.
+  - Before uploading, the player reads: "Your picture will be public, and copies may stay online even if you change it later." They must tick a box to continue.
+  - A **Report picture** action on other players' seats opens an email to the project with the content id. The owner unpins reported pictures in Pinata and adds the content id to `src/config/hidden-avatars.ts`, so the app shows the preset face instead.

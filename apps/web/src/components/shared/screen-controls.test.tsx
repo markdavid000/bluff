@@ -47,6 +47,17 @@ describe("ScreenControls", () => {
     );
   });
 
+  it("stops its menus sliding with calm motion on, whichever side they open on", async () => {
+    openSettings();
+    const menu = (await screen.findByRole("menu")).closest("[data-slot=dropdown-menu-content]");
+    expect(menu).toHaveClass(
+      "calm:data-[side=bottom]:slide-in-from-top-0",
+      "calm:data-[side=top]:slide-in-from-bottom-0",
+      "calm:data-[side=left]:slide-in-from-right-0",
+      "calm:data-[side=right]:slide-in-from-left-0"
+    );
+  });
+
   it("keeps the night switch's name fixed and says whether it is on", () => {
     render(<ScreenControls />);
     const night = screen.getByRole("button", { name: sharedCopy.nightMode });
