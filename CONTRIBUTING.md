@@ -132,6 +132,8 @@ packages/contracts/
 
 ## Branches
 
+`main` is the repository's default branch (since 2026-12-02), so its README is what visitors see first. Open feature pull requests against `dev` explicitly: `gh pr create --base dev`.
+
 Code flows one way:
 
 ```
@@ -148,11 +150,11 @@ feature branch ──squash──► dev ──merge──► staging ──merg
 The rules, enforced by two GitHub rulesets since the repository went public on 2026-11-17:
 
 - No direct pushes to any of the three, for anyone. Every change arrives by pull request.
-- The `quality` check must pass before any merge, and the branch must be up to date with its base.
+- The `quality` check must pass before any merge. A feature branch must also be up to date with `dev`; promotions into `staging` and `main` need not be, because each promotion's merge commit can never flow back into `dev`, which only takes squashed pull requests, and `dev` always carries everything `staging` and `main` have.
 - The `branch flow` check rejects a pull request into `staging` that is not from `dev`, and one into `main` that is not from `staging`.
 - Feature pull requests into `dev` are squash-merged. Promotions use a merge commit.
 - Only the repository owner can merge into `staging` and `main`.
-- **"dev: squash-merged features"** covers `dev`, and **"staging and main: promotions by merge commit"** covers `staging` and `main`. Each requires a pull request and the `quality` check, with the branch up to date with its base, and allows only its merge method. Nobody can bypass them, the owner included, and force pushes and deletion are blocked. No review approval is required, since GitHub does not let an author approve their own pull request.
+- **"dev: squash-merged features"** covers `dev`, and **"staging and main: promotions by merge commit"** covers `staging` and `main`. Each requires a pull request and the `quality` check, and allows only its merge method; the `dev` ruleset also requires the branch to be up to date (the promotion ruleset stopped requiring it on 2026-12-02, for the reason above). Nobody can bypass them, the owner included, and force pushes and deletion are blocked. No review approval is required, since GitHub does not let an author approve their own pull request.
 - Two local guards still catch mistakes before they reach GitHub: the `branch guard` pre-commit hook refuses commits on `dev`, `staging` and `main`, and `.vscode/settings.json` turns on VS Code's branch protection, which shows a lock on those branches and prompts before committing to them.
 
 Feature branches are named `<type>/<short-description>`, using the same types as commits: `feat/place-bid`, `fix/reveal-order`, `chore/upgrade-next`.
