@@ -31,6 +31,14 @@ describe("SignInPanel", () => {
     expect(accountCopy.ownWallet).toBe("I already have a wallet");
   });
 
+  it("tells players how their data is used before they sign in", () => {
+    render(<SignInPanel next={undefined} />);
+    expect(screen.getByRole("link", { name: accountCopy.privacy })).toHaveAttribute(
+      "href",
+      "/privacy"
+    );
+  });
+
   it("signs in with the method chosen", () => {
     render(<SignInPanel next={undefined} />);
     fireEvent.click(screen.getByRole("button", { name: accountCopy.ownWallet }));
