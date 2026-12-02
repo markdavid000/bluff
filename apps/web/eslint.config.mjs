@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import pluginQuery from "@tanstack/eslint-plugin-query";
 import boundaries from "eslint-plugin-boundaries";
 
 const FEATURE_ENTRY = { element: { type: "feature", fileInternalPath: ["index.ts", "server.ts"] } };
@@ -8,7 +9,8 @@ const FEATURE_ENTRY = { element: { type: "feature", fileInternalPath: ["index.ts
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", ".open-next/**", ".wrangler/**", "coverage/**", "next-env.d.ts"]),
+  ...pluginQuery.configs["flat/recommended"],
+  globalIgnores([".next/**", ".vercel/**", "coverage/**", "next-env.d.ts"]),
   {
     rules: {
       "no-console": ["error", { allow: ["warn", "error"] }],
@@ -68,6 +70,7 @@ export default defineConfig([
         { type: "lib", pattern: "src/lib" },
         { type: "config", pattern: "src/config" },
       ],
+      "boundaries/files": [{ pattern: "src/proxy*", category: "proxy" }],
     },
     rules: {
       "boundaries/no-unknown-files": "error",
@@ -89,6 +92,12 @@ export default defineConfig([
                   },
                   FEATURE_ENTRY,
                 ],
+              },
+            },
+            {
+              from: { file: { categories: ["proxy"] } },
+              allow: {
+                to: [{ file: { categories: ["proxy"] } }, { element: { type: ["lib", "config"] } }],
               },
             },
             {

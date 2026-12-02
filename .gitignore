@@ -15,14 +15,14 @@ coverage.json
 apps/web/.next/
 apps/web/out/
 apps/web/next-env.d.ts
-apps/web/.open-next/
-apps/web/.wrangler/
-apps/web/.dev.vars*
-!apps/web/.dev.vars.example
+apps/web/.vercel/
+
+apps/bot/dist/
 
 packages/contracts/artifacts/
 packages/contracts/cache/
 packages/contracts/types/
+packages/contracts/exports/abis.ts
 packages/contracts/fhevmTemp/
-packages/contracts/deployments/localhost/
-packages/contracts/deployments/hardhat/
+packages/contracts/deployments/hardhat.json
+packages/contracts/deployments/localhost.json

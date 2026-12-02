@@ -12,13 +12,14 @@ export default tseslint.config(
       "fhevmTemp/**",
       "types/**",
       "deployments/**",
+      "exports/abis.ts",
     ],
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   prettier,
   {
-    files: ["**/*.js"],
+    files: ["**/*.js", "**/*.mjs"],
     languageOptions: { globals: { ...globals.node } },
   },
   {

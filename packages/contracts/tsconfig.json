@@ -10,9 +10,10 @@
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": true,
-    "target": "es2022"
+    "target": "es2022",
+    "types": ["mocha", "node"]
   },
   "exclude": ["node_modules"],
   "files": ["./hardhat.config.ts"],
-  "include": ["tasks/**/*", "test/**/*", "deploy/**/*", "types/**/*"]
+  "include": ["tasks/**/*", "test/**/*", "types/**/*", "exports/**/*"]
 }
