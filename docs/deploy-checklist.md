@@ -37,7 +37,7 @@ Per-commit preview links (`bluff-<hash>-….vercel.app`) aren't on either list. 
 
 ## 4. Google sign-in
 
-- The Google OAuth consent screen is published (not "Testing"), or only listed test users can sign in.
+- The Google OAuth consent screen is published (not "Testing"), or only listed test users can sign in. Publishing needs the Branding page complete: the app name, the home page (the production address), the privacy policy link (`<production address>/privacy`), and the authorised domains `privy.io` and the production host. Don't upload a logo; a logo makes Google require verification first.
 - Privy's Google login is enabled, with the production and staging addresses allowed.
 
 ## 5. The computer service

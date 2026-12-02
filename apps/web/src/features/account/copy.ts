@@ -8,6 +8,7 @@ export const accountCopy = {
     { title: "Call the bluff", body: "Think they are lying? Call it, and every cup lifts." },
   ],
   signInIntro: "Sign in to find a table. It takes a few seconds and costs nothing.",
+  privacy: "How we use your data",
   google: "Continue with Google",
   email: "Continue with email",
   ownWallet: "I already have a wallet",

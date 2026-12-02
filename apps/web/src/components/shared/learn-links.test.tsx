@@ -14,4 +14,13 @@ describe("LearnLinks", () => {
     expect(rules.className).toContain("bg-seat-yellow");
     expect(fair.className).toContain("bg-seat-blue");
   });
+
+  it("links to the privacy page as quiet text", () => {
+    render(<LearnLinks />);
+    const nav = screen.getByRole("navigation", { name: sharedCopy.learnMore });
+    expect(within(nav).getByRole("link", { name: sharedCopy.privacy })).toHaveAttribute(
+      "href",
+      "/privacy"
+    );
+  });
 });

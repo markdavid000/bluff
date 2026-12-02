@@ -74,9 +74,9 @@ export function refusedWithoutReason(error: unknown): boolean {
 }
 
 export function mayStillLand(error: unknown): boolean {
-  return (
-    typeof error === "object" && error !== null && "name" in error && error.name === "AbortError"
-  );
+  if (typeof error !== "object" || error === null) return false;
+  if ("name" in error && error.name === "AbortError") return true;
+  return "code" in error && error.code === "request_timeout";
 }
 
 function walletNotConnected(error: unknown): boolean {

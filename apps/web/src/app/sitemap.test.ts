@@ -9,6 +9,7 @@ describe("sitemap", () => {
       siteConfig.url,
       `${siteConfig.url}/how-to-play`,
       `${siteConfig.url}/fairness`,
+      `${siteConfig.url}/privacy`,
     ]);
   });
 });
