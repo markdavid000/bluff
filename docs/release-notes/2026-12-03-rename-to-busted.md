@@ -28,7 +28,7 @@ The game has a new name, **Busted**, so it stands apart from another project cal
 
 **Unchanged on purpose:**
 
-- **The game move:** "Call bluff", "called your bluff", the demo's "Bluff!" shout.
+- **The game move:** "Call bluff" and "called your bluff". The landing demo now shouts "Busted!" too.
 - **Everything tied to the deployed contracts:** `Bluff.sol`, `BluffCashier`, `BluffInvites`, `bluff.storage.*`, `callBluff`, `BluffCalled`, `bluffAbi`, `contracts.bluff`, and the deployment keys.
 - **Literal infrastructure names in dated records,** such as `bluff-computer` and `bluffdice.vercel.app`.
 
