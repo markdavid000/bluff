@@ -17,4 +17,4 @@ Players see no difference. The team gets a test link for every change. The free 
 
 ## What could go wrong?
 
-If Bluff ever becomes a business, the free plan would no longer apply and we would need to pay or move.
+If Busted ever becomes a business, the free plan would no longer apply and we would need to pay or move.

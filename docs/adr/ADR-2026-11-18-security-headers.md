@@ -8,7 +8,7 @@
 
 The web app sends no security headers: `next.config.ts` has no `headers()`. So:
 
-- any site can frame Bluff (clickjacking);
+- any site can frame Busted (clickjacking);
 - browsers may guess content types;
 - full URLs leak in referrers;
 - the page may ask for device features it never uses.
@@ -26,13 +26,13 @@ The same headers on every response:
 | `Strict-Transport-Security` | `max-age=63072000; includeSubDomains`                          | Always HTTPS once seen. Browsers ignore it on `http://localhost`.                             |
 | `X-Content-Type-Options`    | `nosniff`                                                      | No content-type guessing.                                                                     |
 | `Referrer-Policy`           | `strict-origin-when-cross-origin`                              | Other sites see only the origin, not paths like `/table/12`.                                  |
-| `Permissions-Policy`        | `camera=(), microphone=(), geolocation=(), browsing-topics=()` | Features Bluff never uses. Picture uploads (PR 9) use a file picker, not the camera.          |
+| `Permissions-Policy`        | `camera=(), microphone=(), geolocation=(), browsing-topics=()` | Features Busted never uses. Picture uploads (PR 9) use a file picker, not the camera.         |
 | `X-Frame-Options`           | `DENY`                                                         | No framing, for older browsers.                                                               |
 | `Content-Security-Policy`   | `frame-ancestors 'none'`                                       | No framing. This sets only the framing rule, so no script, style or connection is restricted. |
 
 - **Cost:** a few lines of config.
 - **Speed:** no runtime or rendering change; pages stay statically rendered.
-- **Risk:** practically none. Bluff frames Privy's pages, but nothing frames Bluff.
+- **Risk:** practically none. Busted frames Privy's pages, but nothing frames Busted.
 
 ### B. A, plus a strict nonce-based CSP
 
@@ -55,7 +55,7 @@ any request ─► Next.js ─► response + 6 headers (from next.config.ts head
 
 ## Consequences
 
-- **Better:** Bluff can't be framed, content types aren't guessed, referrers carry only the origin, and unused device features are refused.
+- **Better:** Busted can't be framed, content types aren't guessed, referrers carry only the origin, and unused device features are refused.
 - **Unchanged:** speed, rendering, sign-in, wallets, encryption and gameplay.
 - **Not covered:** injected scripts (option B, deferred).
 - **Packages:** none.

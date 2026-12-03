@@ -5,7 +5,7 @@
 
 ## What is being decided
 
-How you can play Bluff when nobody else is around: against the computer.
+How you can play Busted when nobody else is around: against the computer.
 
 ## How it works for you
 

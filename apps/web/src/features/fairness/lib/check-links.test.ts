@@ -17,8 +17,8 @@ describe("contractLinks", () => {
 describe("codeLinks", () => {
   it("points at the confidentiality tests and the repository", () => {
     expect(codeLinks().map((link) => link.href)).toEqual([
-      "https://github.com/markdavid000/bluff/blob/main/packages/contracts/test/unit/confidentiality.test.ts",
-      "https://github.com/markdavid000/bluff",
+      "https://github.com/markdavid000/busted/blob/main/packages/contracts/test/unit/confidentiality.test.ts",
+      "https://github.com/markdavid000/busted",
     ]);
   });
 });

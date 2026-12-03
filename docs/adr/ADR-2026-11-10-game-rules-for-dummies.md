@@ -1,4 +1,4 @@
-# The rules of Bluff, in plain English
+# The rules of Busted, in plain English
 
 - **Status:** Approved
 - **Technical version:** [ADR-2026-11-10-game-rules.md](ADR-2026-11-10-game-rules.md)

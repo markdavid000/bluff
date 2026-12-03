@@ -17,7 +17,7 @@ Chips are a confidential ERC-7984 token. Three facts found while planning the co
 
 ### Chip token
 
-- **Our own ERC-7984 "Bluff chips" with a built-in faucet.** Simple, fully under our control, but invented for the game.
+- **Our own ERC-7984 "Busted chips" with a built-in faucet.** Simple, fully under our control, but invented for the game.
 - **Zama's `cUSDTMock`, topped up by a faucet contract.** The official test token from Zama's registry; shows real ecosystem integration. The faucet mints mock USDT to itself and wraps it straight to the player, so claiming is one move for the player.
 
 ### Making sure a buy-in was paid

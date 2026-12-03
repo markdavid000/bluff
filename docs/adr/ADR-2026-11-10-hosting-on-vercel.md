@@ -10,9 +10,9 @@
 The project foundation chose Cloudflare Workers through OpenNext, copying New Markets. The owner prefers Vercel. Both have a free tier that covers a competition entry:
 
 - Cloudflare Workers Free: 100,000 requests a day; New Markets already runs on it.
-- Vercel Hobby: free for personal, non-commercial projects; Bluff is a competition entry, not a business.
+- Vercel Hobby: free for personal, non-commercial projects; Busted is a competition entry, not a business.
 
-Bluff has no server-side data: game state is read in the browser from the contract. Hosting serves the pages and the scripts, nothing more.
+Busted has no server-side data: game state is read in the browser from the contract. Hosting serves the pages and the scripts, nothing more.
 
 ## Options considered
 
@@ -22,7 +22,7 @@ Free and proven in New Markets. Needs the OpenNext adapter, Wrangler, a Worker s
 
 ### Vercel
 
-Built by the makers of Next.js, so every Next.js feature works without an adapter. A preview deployment for every pull request and branch, which judges and testers can open. The Hobby plan forbids commercial use; moving to Pro or another host would be needed if Bluff became a business.
+Built by the makers of Next.js, so every Next.js feature works without an adapter. A preview deployment for every pull request and branch, which judges and testers can open. The Hobby plan forbids commercial use; moving to Pro or another host would be needed if Busted became a business.
 
 ## Decision
 

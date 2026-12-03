@@ -146,7 +146,7 @@ describe("useSendMove", () => {
     );
   });
 
-  it("pays for moves from a wallet Bluff made, without switching anything", async () => {
+  it("pays for moves from a wallet Busted made, without switching anything", async () => {
     embedded = true;
     walletChainId = undefined;
     const { result } = renderHook(() => useSendMove());

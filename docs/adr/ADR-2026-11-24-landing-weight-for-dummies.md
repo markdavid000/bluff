@@ -5,7 +5,7 @@
 
 ## What is the problem?
 
-When someone opens Bluff's front page, their browser downloads almost 1 MB of program code, about three times more than it needs. Most of it is the sign-in and wallet machinery and the encryption library for playing a real game, none of which the front page uses. On a phone, that's a slower first impression for players and judges alike.
+When someone opens Busted's front page, their browser downloads almost 1 MB of program code, about three times more than it needs. Most of it is the sign-in and wallet machinery and the encryption library for playing a real game, none of which the front page uses. On a phone, that's a slower first impression for players and judges alike.
 
 It happens because the moving game on the front page is borrowed from the part of the app that runs real games. The tool that packages the app can't tell which borrowed pieces are safe to leave out, so it ships them all.
 

@@ -18,7 +18,7 @@ export function useWalletKeeper() {
     setFailed(false);
     if (!user) return;
     makeWalletOnce(user.id, () => createWallet()).catch((error: unknown) => {
-      console.error("Bluff could not make the player's wallet.", error);
+      console.error("Busted could not make the player's wallet.", error);
       setFailed(true);
       notify.error(accountCopy.walletProblem, {
         id: "wallet",

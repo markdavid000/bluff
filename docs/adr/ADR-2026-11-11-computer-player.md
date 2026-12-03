@@ -8,9 +8,9 @@
 
 ## Context
 
-Bluff needs at least two players. A player alone, or a judge trying the game, may find nobody to play with, and then never sees a game at all. The owner wants a computer opponent that plays well.
+Busted needs at least two players. A player alone, or a judge trying the game, may find nobody to play with, and then never sees a game at all. The owner wants a computer opponent that plays well.
 
-Bluff's dice are encrypted. A computer player that plays fairly must be a real seat at a real table, with dice it can only read the way any player does: by decrypting its own dice with a permit, through Zama's relayer. That makes it a good demonstration as well: the computer can't see anyone's dice either.
+Busted's dice are encrypted. A computer player that plays fairly must be a real seat at a real table, with dice it can only read the way any player does: by decrypting its own dice with a permit, through Zama's relayer. That makes it a good demonstration as well: the computer can't see anyone's dice either.
 
 ## Options considered
 

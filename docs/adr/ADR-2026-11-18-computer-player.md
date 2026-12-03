@@ -18,7 +18,7 @@
 
 ### The problem
 
-Bluff needs at least two players. A judge or a new player who opens the game alone sees an empty lobby and never sees a game. A computer opponent lets anyone play at once. It also shows the product's point: the computer plays with hidden dice it can read only through Zama's protocol, and it can't see anyone else's.
+Busted needs at least two players. A judge or a new player who opens the game alone sees an empty lobby and never sees a game. A computer opponent lets anyone play at once. It also shows the product's point: the computer plays with hidden dice it can read only through Zama's protocol, and it can't see anyone else's.
 
 ### What changed since 2026-11-11
 

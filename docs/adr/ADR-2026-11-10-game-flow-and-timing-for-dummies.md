@@ -1,11 +1,11 @@
-# How a game of Bluff flows from start to finish, in plain English
+# How a game of Busted flows from start to finish, in plain English
 
 - **Status:** Approved
 - **Technical version:** [ADR-2026-11-10-game-flow-and-timing.md](ADR-2026-11-10-game-flow-and-timing.md)
 
 ## What is the problem?
 
-We had decided how a round of Bluff works, but not everything around it: how people sign up, find a game, wait for others, what happens if someone walks away, and how a game ends. Our numbers also showed that a four-player game could drag on for over 20 minutes.
+We had decided how a round of Busted works, but not everything around it: how people sign up, find a game, wait for others, what happens if someone walks away, and how a game ends. Our numbers also showed that a four-player game could drag on for over 20 minutes.
 
 ## What are we doing about it?
 

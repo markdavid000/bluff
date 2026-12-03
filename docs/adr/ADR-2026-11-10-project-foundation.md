@@ -7,7 +7,7 @@
 
 ## Context
 
-Bluff is an entry for the Zama Developer Program Mainnet Season 5 (confidential gaming), closing 2026-12-14 23:59 AOE. The submission needs a smart contract and a frontend, deployed to Sepolia, with clear documentation. Judging covers gameplay and UX, confidentiality design, fairness, functionality, demo quality and code quality.
+Busted is an entry for the Zama Developer Program Mainnet Season 5 (confidential gaming), closing 2026-12-14 23:59 AOE. The submission needs a smart contract and a frontend, deployed to Sepolia, with clear documentation. Judging covers gameplay and UX, confidentiality design, fairness, functionality, demo quality and code quality.
 
 The owner wants the codebase to follow the standards of the New Markets frontend (feature-based layers, ADRs, strict gates), with contracts and frontend in one repository, no code comments, and every New Markets CI check except Lighthouse.
 

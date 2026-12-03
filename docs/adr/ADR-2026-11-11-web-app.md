@@ -23,7 +23,7 @@ The contracts are live on Sepolia and a free and a paid game have been played ag
 
 - **The public RPC.** Free and already configured. Lagging, load-balanced answers, and shared rate limits.
 - **A Next.js route handler proxying a keyed provider.** Hides the key, but adds a server hop to every read and a function invocation per request.
-- **A keyed provider in the browser, locked to Bluff's domains, with a second provider as fallback, and every read pinned to a block the app has seen.** No server hop. The key is visible, but an origin allowlist makes it useless elsewhere, and the free tiers cover this traffic. viem's `fallback` transport switches providers on failure; reading at a known block removes the flicker.
+- **A keyed provider in the browser, locked to Busted's domains, with a second provider as fallback, and every read pinned to a block the app has seen.** No server hop. The key is visible, but an origin allowlist makes it useless elsewhere, and the free tiers cover this traffic. viem's `fallback` transport switches providers on failure; reading at a known block removes the flicker.
 
 ### Moves nobody presses
 
@@ -44,7 +44,7 @@ The contracts are live on Sepolia and a free and a paid game have been played ag
 ## Decision
 
 - **Routes.** `/` and `/how-to-play` are server-rendered and load no game code. The `(game)` route group holds `/play` (the lobby), `/welcome` (first-time nickname and chips), `/table/[id]` (waiting room, game, results and watching) and `/fairness`. Only `(game)` loads the providers: Privy, wagmi, TanStack Query and Zama.
-- **Reading the chain.** Reads go to a keyed Sepolia provider set in `NEXT_PUBLIC_SEPOLIA_RPC_URL`, restricted to Bluff's domains, through viem's `fallback` transport, with the public RPC as the second provider. Every read of table state is pinned to the newest block the app has seen: from a receipt, an event or the block watcher. A newer answer never gets replaced by an older one, and a move is only sent once the provider has reached that block. Writes go through Privy's sponsored wallet, which uses its own infrastructure.
+- **Reading the chain.** Reads go to a keyed Sepolia provider set in `NEXT_PUBLIC_SEPOLIA_RPC_URL`, restricted to Busted's domains, through viem's `fallback` transport, with the public RPC as the second provider. Every read of table state is pinned to the newest block the app has seen: from a receipt, an event or the block watcher. A newer answer never gets replaced by an older one, and a move is only sent once the provider has reached that block. Writes go through Privy's sponsored wallet, which uses its own infrastructure.
 - **Moves nobody presses.** A `useTableKeeper` hook in the `table` feature watches the table and sends due actions on a stagger. Who goes first depends on the action: for `settleReveal` it's the caller, for `claimTimeout` the next player in turn order, for the payment check and cancellations the host. Every other seated player follows 8 seconds later per position in seat order, and only if the action is still due on a fresh read. Keeper moves show no toast unless they fail twice. Watchers never send them.
 - **Contract types.** `pnpm compile` also writes `packages/contracts/exports/abis.ts`, which holds the ABIs `as const` and is git-ignored like `types/`. The package exports it, with `deployments/sepolia.json`, as `@busted/contracts`. CI's build job runs `pnpm compile` before `pnpm build`.
 - **Names.** Players are shown as nickname plus tag: "Brave Otter #4E31". A player who has no nickname is "Player #4E31". On `/welcome`, the nickname field is pre-filled with a suggestion from a fixed list of 40 adjectives and 40 animals, with a **Suggest another** button. The player can type their own, and it's checked against the contract's rules (3 to 20 characters: letters, digits, single spaces, `_` and `-`) before sending.
@@ -86,7 +86,7 @@ The contracts are live on Sepolia and a free and a paid game have been played ag
 
 - Screens never step backwards, and a valid move is not refused because a node is behind.
 - One transaction per due action in the normal case. A table keeps moving as long as one seated player has the app open.
-- Two keys to manage: Privy's app id (already set) and the RPC key. Both are public by design, so each is locked to Bluff's domains in its provider's dashboard.
+- Two keys to manage: Privy's app id (already set) and the RPC key. Both are public by design, so each is locked to Busted's domains in its provider's dashboard.
 - A new account on a keyed RPC provider (Alchemy or Infura, free tier), set up by the maintainer.
 - Packages added, each in the first pull request that uses it, pinned exactly:
   - `@privy-io/react-auth` and `@privy-io/wagmi`, plus `@solana/kit` 8.x only if Privy's optional Solana modules still break the build (spike).

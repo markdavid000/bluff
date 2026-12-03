@@ -2,7 +2,7 @@
 
 ## 1. Scope
 
-The Solidity contracts that run Bluff: tables, rounds, bids, calls, reveals, timeouts, leaving, the end of the game, payouts, practice chips and nicknames, deployed as upgradeable proxies. Web integration is a separate plan.
+The Solidity contracts that run Busted: tables, rounds, bids, calls, reveals, timeouts, leaving, the end of the game, payouts, practice chips and nicknames, deployed as upgradeable proxies. Web integration is a separate plan.
 
 Implements these ADRs:
 

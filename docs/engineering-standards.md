@@ -171,7 +171,7 @@ Every error from the wallet, the contract or the Zama relayer passes through one
 
 ## Plain language
 
-Bluff is for everyone, not only people who know crypto. Player-facing text describes what happens in the game, never the technology behind it.
+Busted is for everyone, not only people who know crypto. Player-facing text describes what happens in the game, never the technology behind it.
 
 - Every player-facing string lives in the feature's `copy.ts` (lint: `react/jsx-no-literals`).
 - `pnpm copy:check` (`scripts/check-copy.mjs`) rejects technical words in `copy.ts` files: transaction, gas, encrypt, decrypt, contract, token, testnet, signature, relayer, and the rest of its list. It also rejects raw addresses and dashes.

@@ -6,7 +6,7 @@
 
 ## Context
 
-Bluff is built for people who have never used a crypto wallet. Two things stop them today: installing a wallet, and getting Sepolia ETH to pay for every move. Judges face the same friction. Every move in Bluff is a transaction, so both problems repeat on every turn.
+Busted is built for people who have never used a crypto wallet. Two things stop them today: installing a wallet, and getting Sepolia ETH to pay for every move. Judges face the same friction. Every move in Busted is a transaction, so both problems repeat on every turn.
 
 Zama's encryption and user decryption are bound to the player's address. Encrypted inputs are created for `(contract, userAddress)`, and decrypting one's own dice needs an EIP-712 permit signed by that address and checked by Zama's KMS.
 
@@ -86,8 +86,8 @@ What it showed:
 - **Sponsorship works with Zama.** Privy's native sponsorship upgraded the embedded wallet through EIP-7702 (its code starts with `0xef0100`), so the player keeps one address. Encrypted inputs, the EIP-712 decryption permit and `msg.sender` checks all worked unchanged. Privy's own sponsorship covers Sepolia, so ZeroDev is not needed.
 - **Moves are faster than estimated.** A sponsored move confirmed in about 6 seconds, usually in the next block, against the 12 to 24 seconds assumed in the game flow ADR. A call and its settlement took about 13 seconds against 20 to 30.
 - **The first encryption is slow.** 14 to 17 seconds while the SDK loads its WASM modules and the FHE public key. The SDK must start loading in the lobby, as the engineering standards already require.
-- **Decryption must ride out gateway propagation.** One decryption failed in 1.6 seconds with "Failed to decrypt encrypted values" and then passed on later runs. Zama's gateway on Arbitrum reads a synced copy of the ACL, which lags Sepolia by about ten blocks. The SDK retries only delegated decryption on its own. Bluff's decryption hooks retry user and public decryption every 2 seconds for up to 30 seconds, and the roll animation covers the wait.
-- **Google needs its own OAuth client.** Privy refused Google until it was enabled with credentials. Bluff now uses its own Google client, so the consent screen says Bluff. The redirect URI is `https://auth.privy.io/api/v1/oauth/callback`. **The consent screen must be published to production before submission**, or only listed test users can sign in.
+- **Decryption must ride out gateway propagation.** One decryption failed in 1.6 seconds with "Failed to decrypt encrypted values" and then passed on later runs. Zama's gateway on Arbitrum reads a synced copy of the ACL, which lags Sepolia by about ten blocks. The SDK retries only delegated decryption on its own. Busted's decryption hooks retry user and public decryption every 2 seconds for up to 30 seconds, and the roll animation covers the wait.
+- **Google needs its own OAuth client.** Privy refused Google until it was enabled with credentials. Busted now uses its own Google client, so the consent screen says Busted. The redirect URI is `https://auth.privy.io/api/v1/oauth/callback`. **The consent screen must be published to production before submission**, or only listed test users can sign in.
 - **Brave users may need to lower Shields** for Google sign-in; the sign-in screen offers email as the fallback.
 - **Build notes for the web app:**
   - Privy's optional Solana modules break the production build unless `@solana/kit` 8.x is installed alongside it.

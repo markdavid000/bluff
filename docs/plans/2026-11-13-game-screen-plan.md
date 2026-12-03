@@ -149,7 +149,7 @@ Its own plan section is written when 5A is merged, but the shape is:
 
 ## Redesign after the first playtest (5A)
 
-The maintainer played the first build and found it cluttered: too much on screen, a scrolling page, and a bid grid that was hard for a first-time player. They shared three recordings of other Liar's Dice games and asked for that experience, keeping Bluff's look. The screen is rebuilt on these points from the recordings; everything underneath (dice, keeper, timeouts, events, results) stays.
+The maintainer played the first build and found it cluttered: too much on screen, a scrolling page, and a bid grid that was hard for a first-time player. They shared three recordings of other Liar's Dice games and asked for that experience, keeping Busted's look. The screen is rebuilt on these points from the recordings; everything underneath (dice, keeper, timeouts, events, results) stays.
 
 - **One screen, no scrolling.** The game fits the viewport on a phone and a laptop: a slim top strip, the board, then the bid control.
 - **The current bid is the centrepiece.** It sits large in the middle of the board ("3 dice showing ⚃, by Ada, ones count as wild"), or "No bid yet. Make the first bid".
@@ -164,7 +164,7 @@ The maintainer played the first build and found it cluttered: too much on screen
   - **RAISE** and **CALL LIAR** side by side, plus three quick picks.
 - **The reveal** is one moment:
   - **On the board:** every die is shown, with the counting ones glowing.
-  - **A card:** "Bluff caught!" or "The bid holds", with each player's dice and match count, who bid, who called, and who loses a die.
+  - **A card:** "Busted!" or "The bid holds", with each player's dice and match count, who bid, who called, and who loses a die.
   - **Closing it:** **Continue**, or it closes on its own after 6 seconds.
 - **Less text.**
   - **Gone:** bids and calls no longer raise toasts, because the chips and the reveal card show them; the countdown badges are gone.

@@ -1,16 +1,16 @@
 export const privacyCopy = {
   title: "Privacy",
   intro:
-    "Bluff is a free game played with practice chips that have no money value. This page explains, in plain words, what Bluff knows about you and where it goes.",
+    "Busted is a free game played with practice chips that have no money value. This page explains, in plain words, what Busted knows about you and where it goes.",
   signInTitle: "Signing in",
   signIn: [
     "You sign in with Google, with your email, or with your own wallet. Privy, the sign-in service we use, handles this for us.",
-    "If you use Google or email, Privy receives your email address and keeps a game wallet for you. Bluff itself only receives a sign-in id. We never see your Google password.",
+    "If you use Google or email, Privy receives your email address and keeps a game wallet for you. Busted itself only receives a sign-in id. We never see your Google password.",
     "We use your email only to sign you in. We never send you emails and never share it.",
   ],
   publicTitle: "What everyone can see",
   public: [
-    "Bluff keeps its game record on a public test network that anyone can read. It includes your wallet address, your nickname and face, the tables you sit at, your bids, and how each game ended.",
+    "Busted keeps its game record on a public test network that anyone can read. It includes your wallet address, your nickname and face, the tables you sit at, your bids, and how each game ended.",
     "That record can't be deleted, so pick a nickname you're happy for anyone to see.",
   ],
   dice: "Your dice are the exception. They stay hidden from everyone, us included, until a bluff is called and the round's dice are shown. Your chip balance is hidden too: only you can see it.",
@@ -21,7 +21,7 @@ export const privacyCopy = {
   ],
   cookieTitle: "Cookies",
   cookie: [
-    "Bluff sets one cookie, which keeps you signed in to the game pages. It holds your sign-in id, not your email, and it is removed when you sign out.",
+    "Busted sets one cookie, which keeps you signed in to the game pages. It holds your sign-in id, not your email, and it is removed when you sign out.",
     "Privy may keep its own sign-in details in your browser too.",
     "There are no advertising or tracking cookies.",
   ],

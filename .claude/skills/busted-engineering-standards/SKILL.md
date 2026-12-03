@@ -1,9 +1,9 @@
 ---
-name: bluff-engineering-standards
-description: Engineering standards for Bluff, the confidential Liar's Dice game. Load before reading, writing, reviewing or deleting any code, contract, comment, config or document in this repository.
+name: busted-engineering-standards
+description: Engineering standards for Busted, the confidential Liar's Dice game. Load before reading, writing, reviewing or deleting any code, contract, comment, config or document in this repository.
 ---
 
-# Bluff engineering standards
+# Busted engineering standards
 
 The rules live in the repository, not in this skill, so every agent and every human reads the same text.
 

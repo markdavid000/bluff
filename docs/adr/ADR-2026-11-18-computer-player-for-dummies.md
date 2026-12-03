@@ -1,4 +1,4 @@
-# Playing Bluff against the computer, explained simply
+# Playing Busted against the computer, explained simply
 
 - **Status:** Approved
 - **Technical version:** [ADR-2026-11-18-computer-player.md](ADR-2026-11-18-computer-player.md)
@@ -6,7 +6,7 @@
 
 ## What is being decided
 
-How you can play Bluff when nobody else is around: against the computer.
+How you can play Busted when nobody else is around: against the computer.
 
 ## Why we're updating the first plan
 

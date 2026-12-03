@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-const SHADOW_ID = "bluff-street-shadow";
+const SHADOW_ID = "busted-street-shadow";
 const WIDTH = 1600;
 const GROUND = 250;
 const LINE = { stroke: "var(--outline)", strokeWidth: 2.5, strokeLinejoin: "round" as const };

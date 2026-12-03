@@ -21,14 +21,16 @@ export function useSessionKeeper() {
         wasSignedIn.current = false;
         if (isSigningOut()) return;
         closeSession().catch((error: unknown) =>
-          console.error("Bluff could not close the session after sign-out.", error)
+          console.error("Busted could not close the session after sign-out.", error)
         );
       }
       return;
     }
     wasSignedIn.current = true;
     const keepAlive = () =>
-      renew().catch((error: unknown) => console.error("Bluff could not renew the session.", error));
+      renew().catch((error: unknown) =>
+        console.error("Busted could not renew the session.", error)
+      );
     void keepAlive();
     const timer = window.setInterval(keepAlive, SESSION_RENEW_MS);
     return () => window.clearInterval(timer);

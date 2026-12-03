@@ -56,7 +56,7 @@ export function RevealCard({
                     : "border-seat-green text-seat-green-text"
                 )}
               >
-                {shown.outcome === "caught" ? tableCopy.bluffCaught : tableCopy.bidHolds}
+                {shown.outcome === "caught" ? tableCopy.busted : tableCopy.bidHolds}
               </DialogTitle>
               <DialogDescription className="text-base">
                 {tableCopy.roundResult(shown.count, faceWord(shown.face))}{" "}

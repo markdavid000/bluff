@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-const BAND_PATTERN_ID = "bluff-pattern-band";
+const BAND_PATTERN_ID = "busted-pattern-band";
 
 export function PatternBand({ className }: { className?: string }) {
   const id = BAND_PATTERN_ID;

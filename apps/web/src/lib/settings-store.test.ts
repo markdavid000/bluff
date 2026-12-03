@@ -44,7 +44,7 @@ describe("settings store", () => {
 
   it("falls back to the 3D board for a value it doesn't know, including the old automatic choice", () => {
     const storage = memoryStorage();
-    storage.setItem("bluff.settings", JSON.stringify({ board: "auto" }));
+    storage.setItem("busted.settings", JSON.stringify({ board: "auto" }));
     expect(createSettingsStore(storage).get().board).toBe("3d");
   });
 
@@ -56,9 +56,9 @@ describe("settings store", () => {
 
   it("keeps only the readable tip names from saved settings", () => {
     const storage = memoryStorage();
-    storage.setItem("bluff.settings", JSON.stringify({ seenTips: ["wild-ones", 7, null] }));
+    storage.setItem("busted.settings", JSON.stringify({ seenTips: ["wild-ones", 7, null] }));
     expect(createSettingsStore(storage).get().seenTips).toEqual(["wild-ones"]);
-    storage.setItem("bluff.settings", JSON.stringify({ seenTips: "wild-ones" }));
+    storage.setItem("busted.settings", JSON.stringify({ seenTips: "wild-ones" }));
     expect(createSettingsStore(storage).get().seenTips).toEqual([]);
   });
 
@@ -77,7 +77,7 @@ describe("settings store", () => {
   it("ignores saved values that make no sense", () => {
     const storage = memoryStorage();
     storage.setItem(
-      "bluff.settings",
+      "busted.settings",
       JSON.stringify({ musicTrack: "opera", theme: "purple", sounds: "yes", music: false })
     );
     expect(createSettingsStore(storage).get()).toEqual({ ...DEFAULT_SETTINGS, music: false });
@@ -108,7 +108,7 @@ describe("settings store", () => {
   it("falls back to the defaults when saved settings are unreadable, and warns", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const storage = memoryStorage();
-    storage.setItem("bluff.settings", "{not json");
+    storage.setItem("busted.settings", "{not json");
     expect(createSettingsStore(storage).get()).toEqual(DEFAULT_SETTINGS);
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();

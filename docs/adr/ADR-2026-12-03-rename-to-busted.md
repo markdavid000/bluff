@@ -15,8 +15,8 @@ Checked on 2026-12-03:
 
 The repository mentions "bluff" about 2,870 times in 315 files, but those mentions mean three different things:
 
-1. **The product, "Bluff".** For example the site name, titles, share images, the README, the `@busted/*` package scope, the `bluff-session` cookie, the `bluff.*` and `bluff:*` storage keys, the Claude skill folder, the GitHub repository and the hosted services.
-2. **The game move, "bluff".** For example "Call bluff", "Bluff caught!" and "call someone's bluff". Calling a bluff is how a player gets busted, so these words are correct in a game called Busted.
+1. **The product, "Bluff".** For example the site name, titles, share images, the README, the `@bluff/*` package scope, the `bluff-session` cookie, the `bluff.*` and `bluff:*` storage keys, the Claude skill folder, the GitHub repository and the hosted services.
+2. **The game move, "bluff".** For example "Call bluff" and "call someone's bluff". Calling a bluff is how a player gets busted, so these words are correct in a game called Busted.
 3. **The deployed contracts and everything bound to them on Sepolia.** This includes:
    - the contract names `Bluff`, `BluffCashier` and `BluffInvites`, and their files;
    - the ERC-7201 namespaces `bluff.storage.*`, which fix where the live data sits;
@@ -70,7 +70,7 @@ The bytecode wouldn't change, since `bytecodeHash: "none"` keeps paths out of it
 ```
 "bluff" mention
    ├─ the product ───────────► Busted / busted   (copy, packages, cookie, keys, docs, services)
-   ├─ the game move ─────────► unchanged         ("Call bluff", "Bluff caught!")
+   ├─ the game move ─────────► unchanged         ("Call bluff"; "Bluff caught!" becomes "Busted!")
    └─ a deployed contract ───► unchanged         (Bluff.sol, BluffCashier, callBluff, bluff.storage.*, bluffAbi)
 ```
 
@@ -83,7 +83,7 @@ The bytecode wouldn't change, since `bytecodeHash: "none"` keeps paths out of it
   - One more round of service settings.
 - **Removed:**
   - every product mention of "Bluff";
-  - the `@busted/*` package names;
+  - the `@bluff/*` package names;
   - the `bluffdice` domains, once the redirects are confirmed;
   - the `bluff-computer` Fly app.
 - **Packages:** none added or removed.

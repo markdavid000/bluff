@@ -1,14 +1,14 @@
-# Bluff
+# Busted
 
 **A dice game of nerve where nobody can see your dice: not the other players, not the website, not even us.**
 
-Bluff is Liar's Dice played on Ethereum's Sepolia test network. Every player rolls dice in secret, players take turns guessing how many dice on the whole table show a number, and anyone who thinks a guess is a lie calls the bluff. Bluffing only works if your dice are truly hidden. On a normal public blockchain, anyone can read everything, so a fair Liar's Dice would be impossible.
+Busted is Liar's Dice played on Ethereum's Sepolia test network. Every player rolls dice in secret, players take turns guessing how many dice on the whole table show a number, and anyone who thinks a guess is a lie calls the bluff. Bluffing only works if your dice are truly hidden. On a normal public blockchain, anyone can read everything, so a fair Liar's Dice would be impossible.
 
-Bluff makes it possible with the [Zama Protocol](https://docs.zama.org/protocol): **fully homomorphic encryption (FHE)** on Ethereum. The dice, the chips, the bets, the pot and private-table invite codes are all **encrypted onchain**. The smart contracts work on them without ever decrypting them, and only the right player can read each value.
+Busted makes it possible with the [Zama Protocol](https://docs.zama.org/protocol): **fully homomorphic encryption (FHE)** on Ethereum. The dice, the chips, the bets, the pot and private-table invite codes are all **encrypted onchain**. The smart contracts work on them without ever decrypting them, and only the right player can read each value.
 
 |                     |                                                                                                                 |
 | ------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Play it**         | **https://bluffdice.vercel.app**                                                                                |
+| **Play it**         | **https://busted-game.vercel.app**                                                                              |
 | **Network**         | Ethereum Sepolia (chain id 11155111)                                                                            |
 | **Confidentiality** | Zama FHEVM: encrypted types (`euint8`, `euint64`, `ebool`), access control lists, public decryption with proofs |
 | **Chips**           | Zama's confidential USDT (`cUSDTMock`, an ERC-7984 confidential token)                                          |
@@ -58,7 +58,7 @@ Everything below is stored onchain as a Zama **encrypted handle**. The contracts
 
 **Why it must be confidential.** Liar's Dice is a game of hidden information. Your dice are the only thing you know that others don't, and every bid, bluff and call depends on that. If anyone could read your dice, they would know when you're lying and the game would be over. On an ordinary blockchain every value in contract storage is public. A determined player could read every die straight from the chain, even if the website hid them.
 
-**Why the randomness must also be onchain and encrypted.** If a server rolled the dice, that server, and whoever runs it, would know every hand and could choose them. Bluff has no game server: the contract rolls the dice itself, inside FHE, so the value is encrypted from the moment it exists.
+**Why the randomness must also be onchain and encrypted.** If a server rolled the dice, that server, and whoever runs it, would know every hand and could choose them. Busted has no game server: the contract rolls the dice itself, inside FHE, so the value is encrypted from the moment it exists.
 
 **How it works:**
 
@@ -159,7 +159,7 @@ The table ids are random, but they aren't secret. The invite code is what keeps 
 
 **Keeping a table moving.** Anyone may send the "keep it moving" calls: settling a reveal, confirming seats, or claiming a timeout from an idle player. Every open browser at the table sends them automatically, and so does the computer service. A game never depends on one person staying online.
 
-The full rules for players are in [`docs/how-to-play.md`](docs/how-to-play.md), and in the game at [`/how-to-play`](https://bluffdice.vercel.app/how-to-play). The [`/fairness`](https://bluffdice.vercel.app/fairness) page explains the confidentiality in plain language, with links to verify it.
+The full rules for players are in [`docs/how-to-play.md`](docs/how-to-play.md), and in the game at [`/how-to-play`](https://busted-game.vercel.app/how-to-play). The [`/fairness`](https://busted-game.vercel.app/fairness) page explains the confidentiality in plain language, with links to verify it.
 
 ---
 
@@ -242,21 +242,21 @@ More detail: [`docs/architecture.md`](docs/architecture.md).
 
 ### Computer opponent
 
-| Tool                                        | Used for                                                                      |
-| ------------------------------------------- | ----------------------------------------------------------------------------- |
-| Node.js 24 service ([`apps/bot`](apps/bot)) | `POST /seat` and `GET /health`; 20 computer wallets from one secret phrase    |
-| `@zama-fhe/sdk`, viem                       | Decrypting only its own dice, sending moves                                   |
-| [Fly.io](https://fly.io)                    | One always-on machine (`bluff-computer.fly.dev`), so it never sleeps mid-game |
+| Tool                                        | Used for                                                                       |
+| ------------------------------------------- | ------------------------------------------------------------------------------ |
+| Node.js 24 service ([`apps/bot`](apps/bot)) | `POST /seat` and `GET /health`; 20 computer wallets from one secret phrase     |
+| `@zama-fhe/sdk`, viem                       | Decrypting only its own dice, sending moves                                    |
+| [Fly.io](https://fly.io)                    | One always-on machine (`busted-computer.fly.dev`), so it never sleeps mid-game |
 
 ### Hosting and infrastructure
 
-| Service                            | Used for                                                                                                                                                                                |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Vercel](https://vercel.com)       | Hosting the website: `main` is production (https://bluffdice.vercel.app); `staging` is a protected test site; every pull request gets a preview                                         |
-| [Alchemy](https://www.alchemy.com) | Sepolia RPC for the website and the computer                                                                                                                                            |
-| Zama relayer                       | Encrypted inputs and decryption on Sepolia                                                                                                                                              |
-| GitHub Actions                     | CI on every pull request: format, comments, plain-language copy, lint, typecheck, tests, contract coverage, Slither, upgrade safety, production build, smoke test, gitleaks secret scan |
-| Dependabot                         | Weekly dependency updates                                                                                                                                                               |
+| Service                            | Used for                                                                                                                                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Vercel](https://vercel.com)       | Hosting the website: `main` is production (https://busted-game.vercel.app); `staging` is a protected test site (https://busted-game-staging.vercel.app); every pull request gets a preview |
+| [Alchemy](https://www.alchemy.com) | Sepolia RPC for the website and the computer                                                                                                                                               |
+| Zama relayer                       | Encrypted inputs and decryption on Sepolia                                                                                                                                                 |
+| GitHub Actions                     | CI on every pull request: format, comments, plain-language copy, lint, typecheck, tests, contract coverage, Slither, upgrade safety, production build, smoke test, gitleaks secret scan    |
+| Dependabot                         | Weekly dependency updates                                                                                                                                                                  |
 
 ### Developer tooling
 
@@ -266,7 +266,7 @@ pnpm workspaces · Vitest and Testing Library · Prettier (Solidity included) ·
 
 ## 6. Deployed contracts
 
-All four are UUPS proxies on Sepolia, with source verified on Etherscan. Addresses also live in [`packages/contracts/deployments/sepolia.json`](packages/contracts/deployments/sepolia.json), which the website reads.
+All four are UUPS proxies on Sepolia, with source verified on Etherscan. Addresses also live in [`packages/contracts/deployments/sepolia.json`](packages/contracts/deployments/sepolia.json), which the website reads. The contracts keep their original internal name, `Bluff`, from before the product was renamed Busted on 2026-12-03, because renaming deployed contracts would mean upgrading them and moving their stored data.
 
 | Contract           | What it holds                                                 | Proxy                                                                                                                                | Version |
 | ------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------- |
@@ -283,7 +283,7 @@ Every function, event, error and encrypted value is listed in [`docs/contracts.m
 
 ## 7. Run it locally (port 3002)
 
-You can play the live game at **https://bluffdice.vercel.app** without installing anything. To run it on your own machine:
+You can play the live game at **https://busted-game.vercel.app** without installing anything. To run it on your own machine:
 
 ### 7.1 What you need
 
@@ -297,8 +297,8 @@ You can play the live game at **https://bluffdice.vercel.app** without installin
 ### 7.2 Install and build the contract types
 
 ```bash
-git clone https://github.com/markdavid000/bluff.git
-cd bluff
+git clone https://github.com/markdavid000/busted.git
+cd busted
 pnpm install     # installs every package and the Git hooks
 pnpm compile     # compiles the contracts and generates the ABIs the website imports
 ```
@@ -313,12 +313,12 @@ cp apps/web/.env.example apps/web/.env.local
 
 Fill in `apps/web/.env.local`:
 
-| Variable                      | Value                                                                                                           | Secret?                                                                                       |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_PRIVY_APP_ID`    | `cmwbbcuel00aj0hk11kbgxv94` (Bluff's Privy app, which allows `http://localhost:3002`), or your own Privy app id | No, it's public                                                                               |
-| `NEXT_PUBLIC_SEPOLIA_RPC_URL` | Your Sepolia RPC URL (see 7.1)                                                                                  | No: it's sent to the browser. Limit the key to your domains in your RPC provider's dashboard. |
-| `NEXT_PUBLIC_BOT_URL`         | `https://bluff-computer.fly.dev` (the hosted computer opponent, which allows `http://localhost:3002`)           | No                                                                                            |
-| `SESSION_SECRET`              | 32 or more random characters, e.g. the output of `openssl rand -base64 48`                                      | **Yes.** Never commit it.                                                                     |
+| Variable                      | Value                                                                                                            | Secret?                                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_PRIVY_APP_ID`    | `cmwbbcuel00aj0hk11kbgxv94` (Busted's Privy app, which allows `http://localhost:3002`), or your own Privy app id | No, it's public                                                                               |
+| `NEXT_PUBLIC_SEPOLIA_RPC_URL` | Your Sepolia RPC URL (see 7.1)                                                                                   | No: it's sent to the browser. Limit the key to your domains in your RPC provider's dashboard. |
+| `NEXT_PUBLIC_BOT_URL`         | `https://busted-computer.fly.dev` (the hosted computer opponent, which allows `http://localhost:3002`)           | No                                                                                            |
+| `SESSION_SECRET`              | 32 or more random characters, e.g. the output of `openssl rand -base64 48`                                       | **Yes.** Never commit it.                                                                     |
 
 The website refuses to start if any of the four is missing, and names the one it needs.
 
@@ -354,13 +354,13 @@ The hosted computer service is enough. To run your own copy:
 cp apps/bot/.env.example apps/bot/.env.local
 ```
 
-| Variable          | Value                                                                                                                                                                                         |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BOT_MNEMONIC`    | A **new** secret phrase that you create, funded with a little Sepolia ETH on its first account (the bank). **Never** reuse Bluff's production phrase: two copies would play the same wallets. |
-| `SEPOLIA_RPC_URL` | A Sepolia RPC URL **without** a domain restriction, since the service is a server, not a browser                                                                                              |
-| `ALLOWED_ORIGINS` | `http://localhost:3002`                                                                                                                                                                       |
-| `PORT`            | `8787`                                                                                                                                                                                        |
-| `BOT_MAX_PLAYERS` | Leave empty for 20                                                                                                                                                                            |
+| Variable          | Value                                                                                                                                                                                          |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BOT_MNEMONIC`    | A **new** secret phrase that you create, funded with a little Sepolia ETH on its first account (the bank). **Never** reuse Busted's production phrase: two copies would play the same wallets. |
+| `SEPOLIA_RPC_URL` | A Sepolia RPC URL **without** a domain restriction, since the service is a server, not a browser                                                                                               |
+| `ALLOWED_ORIGINS` | `http://localhost:3002`                                                                                                                                                                        |
+| `PORT`            | `8787`                                                                                                                                                                                         |
+| `BOT_MAX_PLAYERS` | Leave empty for 20                                                                                                                                                                             |
 
 ```bash
 pnpm compile
@@ -458,11 +458,11 @@ packages/contracts/contracts/
 
 ## 10. Known limits and trade-offs
 
-- **A test network, practice chips.** Bluff runs on Sepolia with mock USDT. Nothing has money value.
+- **A test network, practice chips.** Busted runs on Sepolia with mock USDT. Nothing has money value.
 - **The payment check reveals one bit per paid seat.** When a paid table starts, anyone can see whether each seat paid in full (not the amount), so unpaid seats can be removed fairly.
 - **Cashing out makes that one amount public.** Unwrapping into the public token finalises the amount in the clear; balances and play stay confidential.
 - **Upgradeable contracts.** The owner can upgrade the contracts, and an upgrade could change any rule. The owner can't read any encrypted value with the contracts as deployed. Before any real value is involved, ownership would move to a multisig or timelock.
-- **Google's sign-in screen mentions privy.io.** Privy completes the Google sign-in for us, and Google names the site it returns to. Showing Bluff's own name there would need Google's brand verification, which isn't possible with a shared sign-in domain.
+- **Google's sign-in screen mentions privy.io.** Privy completes the Google sign-in for us, and Google names the site it returns to. Showing Busted's own name there would need Google's brand verification, which isn't possible with a shared sign-in domain.
 
 More trade-offs and the reasons behind them: [`docs/contracts.md`](docs/contracts.md#accepted-trade-offs).
 

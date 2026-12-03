@@ -25,7 +25,7 @@ export function useRefreshSession(next: string | undefined) {
   });
 
   const giveUp = useEffectEvent((error: unknown) => {
-    console.error("Bluff could not refresh the session.", error);
+    console.error("Busted could not refresh the session.", error);
     loadPage(signIn());
   });
 

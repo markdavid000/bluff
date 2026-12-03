@@ -4,7 +4,7 @@ import { privacyCopy } from "../copy";
 import { PrivacyPage } from "./privacy-page";
 
 describe("PrivacyPage", () => {
-  it("covers every part of what Bluff knows about a player, in order", () => {
+  it("covers every part of what Busted knows about a player, in order", () => {
     render(<PrivacyPage />);
     expect(screen.getByRole("heading", { level: 1, name: privacyCopy.title })).toBeInTheDocument();
     expect(

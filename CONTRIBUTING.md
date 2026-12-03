@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for working on Bluff. This guide takes about ten minutes to read and covers everything from your first install to a merged pull request.
+Thank you for working on Busted. This guide takes about ten minutes to read and covers everything from your first install to a merged pull request.
 
 ## Contents
 
@@ -47,7 +47,7 @@ Then read the code you are about to change, its callers and its tests. Nobody ch
 
 ```bash
 git clone <repository url>
-cd bluff
+cd busted
 pnpm install          # installs both packages and the Git hooks through Lefthook
 pnpm compile          # compiles the contracts and generates their types
 pnpm dev --port 3002  # http://localhost:3002, the local address on every allowed list
@@ -248,7 +248,7 @@ pnpm dlx shadcn@latest add <component>
 
 ## Writing for players
 
-Bluff is for everyone, not only people who know crypto. Every word a player reads lives in a feature's `copy.ts` and describes the game, not the technology. Read [Plain language](docs/engineering-standards.md#plain-language) before writing any. `pnpm copy:check` rejects technical words.
+Busted is for everyone, not only people who know crypto. Every word a player reads lives in a feature's `copy.ts` and describes the game, not the technology. Read [Plain language](docs/engineering-standards.md#plain-language) before writing any. `pnpm copy:check` rejects technical words.
 
 ## Dependencies
 

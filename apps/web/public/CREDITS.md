@@ -1,6 +1,6 @@
 # Credits
 
-Every sound and image Bluff ships, where it came from, and its licence. Sounds were trimmed, mixed and converted to MP3 for Bluff.
+Every sound and image Busted ships, where it came from, and its licence. Sounds were trimmed, mixed and converted to MP3 for Busted.
 
 ## Sounds
 
@@ -30,9 +30,9 @@ Every sound and image Bluff ships, where it came from, and its licence. Sounds w
 
 ## Avatars
 
-| Files                               | Source                                                                                                                                                                                                                   | Licence          |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
-| `avatars/1.svg` to `avatars/12.svg` | Open Peeps by Pablo Stanley (https://www.openpeeps.com), drawn through DiceBear's `open-peeps` style 9 (code MIT, Florian Körner), with Bluff's skin tones, seat colours, hairstyles and head wraps chosen for each face | CC0 1.0 (design) |
+| Files                               | Source                                                                                                                                                                                                                    | Licence          |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `avatars/1.svg` to `avatars/12.svg` | Open Peeps by Pablo Stanley (https://www.openpeeps.com), drawn through DiceBear's `open-peeps` style 9 (code MIT, Florian Körner), with Busted's skin tones, seat colours, hairstyles and head wraps chosen for each face | CC0 1.0 (design) |
 
 ## Fonts
 

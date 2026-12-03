@@ -6,7 +6,7 @@
 
 ## Context
 
-Bluff's contracts will reach Sepolia with five weeks of testing at most. Bugs found after deployment would otherwise mean a new address, lost game state, and a web app pointed elsewhere. The owner wants to fix and upgrade in place.
+Busted's contracts will reach Sepolia with five weeks of testing at most. Bugs found after deployment would otherwise mean a new address, lost game state, and a web app pointed elsewhere. The owner wants to fix and upgrade in place.
 
 Facts checked against the installed packages:
 

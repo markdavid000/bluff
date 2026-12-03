@@ -467,7 +467,7 @@ Every legal bid is on screen at once, and nothing illegal can be chosen.
 - **Dialogs** use one `GameDialog` in `components/shared/`, built on the shadcn dialog: a carved wooden panel with a pattern frame and a raised close tile, rising in from below with a small settle while the board dims as if a lantern were lowered. On phones a dialog is a bottom sheet, within thumb reach. Focus is trapped, Escape closes, and the opening control gets focus back.
 - **Dialogs in the app:** sign in, create a table, join with a link, invite, leave the table, cash out, settings, the first-game tips and the round result on small screens.
 - **`/profile`:**
-  - Your avatar, name and tag. The avatar is picked from Bluff's set of 12 illustrated faces: gele, fila, cap, beads and braids, in the four seat colours.
+  - Your avatar, name and tag. The avatar is picked from Busted's set of 12 illustrated faces: gele, fila, cap, beads and braids, in the four seat colours.
   - Your name, which you can change.
   - Your chips: the cowrie balance, a claim, and cash out.
   - Your record: games played and won, from `GameEnded` events.
@@ -509,7 +509,7 @@ Tokens live in `globals.css`, as the standards require. Components never use raw
  Landing (/)                                   Lobby (/play)
 ┌────────────────────────────────────────┐    ┌────────────────────────────────────────┐
 │ ▓▓▓ pattern frame ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ │    │ (face) Brave Otter #4E31  ◉ 120  🥁  ⚙ │
-│        BLUFF                           │    │ ┌────────────────────────────────────┐ │
+│        BUSTED                          │    │ ┌────────────────────────────────────┐ │
 │   Roll in secret. Bid boldly.     ⬢    │    │ │         PLAY NOW  (raised tile)    │ │
 │   Call out the liars.        (tumbling │    │ └────────────────────────────────────┘ │
 │                                  die)  │    │  Chips to play  [Free][10][25][50]     │
