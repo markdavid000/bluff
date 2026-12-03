@@ -20,4 +20,5 @@ export const sharedCopy = {
   learnMore: "Learn the game",
   howToPlay: "How to play",
   whyFair: "Why it's fair",
+  privacy: "Privacy",
 } as const;

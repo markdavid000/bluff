@@ -81,6 +81,13 @@ describe("explainProblem", () => {
     expect(explainProblem(timedOut)).toEqual({ kind: "unsure", reason: errorCopy.mayStillLand });
   });
 
+  it("never calls a move failed when the wallet service hit its own time limit", () => {
+    const timedOut = Object.assign(new Error("The request timed out. Please try again."), {
+      code: "request_timeout",
+    });
+    expect(explainProblem(timedOut)).toEqual({ kind: "unsure", reason: errorCopy.mayStillLand });
+  });
+
   it("ignores raw data that isn't one of the game's rules", () => {
     expect(explainProblem(new Error("0xdeadbeef00 went wrong"))).toEqual({
       kind: "failed",

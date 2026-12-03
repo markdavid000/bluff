@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ActionButton } from "@/components/shared/action-button";
 import type { GameIconName } from "@/components/shared/game-icon";
 import { PatternFrame } from "@/components/shared/pattern-band";
@@ -52,6 +53,12 @@ export function SignInPanel({ next }: { next: string | undefined }) {
               : accountCopy.ownWallet}
           </button>
         </div>
+        <Link
+          href="/privacy"
+          className="self-center rounded-md px-2 py-1 text-sm font-bold text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:outline-none"
+        >
+          {accountCopy.privacy}
+        </Link>
         {state.kind === "working" && state.method === "returning" && (
           <p role="status" className="text-center font-game text-lg">
             {accountCopy.signingIn}
