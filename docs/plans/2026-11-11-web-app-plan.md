@@ -50,7 +50,7 @@ apps/web/src/
 ├── config/
 │   ├── env.ts                        typed public env: NEXT_PUBLIC_PRIVY_APP_ID, NEXT_PUBLIC_SEPOLIA_RPC_URL
 │   ├── chain.ts                      Sepolia, the transport list
-│   └── contracts.ts                  addresses and ABIs from @bluff/contracts
+│   └── contracts.ts                  addresses and ABIs from @busted/contracts
 ├── lib/
 │   ├── sound.ts                      Web Audio: decode once, play, volume, mute; no library
 │   ├── dice-physics.ts               cannon-es throw and settle; turn a settled die to a given face
@@ -111,8 +111,8 @@ Other files that change:
 
 | File                            | Change                                                                                                                                              |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/web/package.json`         | `@bluff/contracts: workspace:*` and the packages below, pinned                                                                                      |
-| `apps/web/next.config.ts`       | `transpilePackages: ["@bluff/contracts"]`; Zama WASM handling if the build needs it                                                                 |
+| `apps/web/package.json`         | `@busted/contracts: workspace:*` and the packages below, pinned                                                                                     |
+| `apps/web/next.config.ts`       | `transpilePackages: ["@busted/contracts"]`; Zama WASM handling if the build needs it                                                                |
 | `apps/web/eslint.config.mjs`    | `@tanstack/eslint-plugin-query` rules; `@zama-fhe/*` and wagmi imports allowed only in `hooks/`, `features/*/hooks/` and `app/(game)/providers.tsx` |
 | `.github/workflows/ci.yml`      | `pnpm compile` before `pnpm build` in the build job                                                                                                 |
 | `.env.example` (apps/web)       | the two public variables, with where to get them                                                                                                    |
@@ -467,7 +467,7 @@ Every legal bid is on screen at once, and nothing illegal can be chosen.
 - **Dialogs** use one `GameDialog` in `components/shared/`, built on the shadcn dialog: a carved wooden panel with a pattern frame and a raised close tile, rising in from below with a small settle while the board dims as if a lantern were lowered. On phones a dialog is a bottom sheet, within thumb reach. Focus is trapped, Escape closes, and the opening control gets focus back.
 - **Dialogs in the app:** sign in, create a table, join with a link, invite, leave the table, cash out, settings, the first-game tips and the round result on small screens.
 - **`/profile`:**
-  - Your avatar, name and tag. The avatar is picked from Bluff's set of 12 illustrated faces: gele, fila, cap, beads and braids, in the four seat colours.
+  - Your avatar, name and tag. The avatar is picked from Busted's set of 12 illustrated faces: gele, fila, cap, beads and braids, in the four seat colours.
   - Your name, which you can change.
   - Your chips: the cowrie balance, a claim, and cash out.
   - Your record: games played and won, from `GameEnded` events.
@@ -509,7 +509,7 @@ Tokens live in `globals.css`, as the standards require. Components never use raw
  Landing (/)                                   Lobby (/play)
 ┌────────────────────────────────────────┐    ┌────────────────────────────────────────┐
 │ ▓▓▓ pattern frame ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ │    │ (face) Brave Otter #4E31  ◉ 120  🥁  ⚙ │
-│        BLUFF                           │    │ ┌────────────────────────────────────┐ │
+│        BUSTED                          │    │ ┌────────────────────────────────────┐ │
 │   Roll in secret. Bid boldly.     ⬢    │    │ │         PLAY NOW  (raised tile)    │ │
 │   Call out the liars.        (tumbling │    │ └────────────────────────────────────┘ │
 │                                  die)  │    │  Chips to play  [Free][10][25][50]     │
@@ -641,11 +641,11 @@ apps/bot/
 │   ├── keeper.ts          the same staggered duties as the web app's keeper
 │   ├── wallet.ts          viem wallet from BOT_MNEMONIC; balance guard at 0.05 ETH
 │   └── config.ts          typed environment: BOT_MNEMONIC, SEPOLIA_RPC_URL, ALLOWED_ORIGINS
-├── package.json           @bluff/bot
+├── package.json           @busted/bot
 └── railway.json           start command, health check, sleep after 10 minutes idle
 ```
 
-- **Shared rules.** The bid rules and the table mapper move from `apps/web/src/lib` to a small shared package, `packages/game` (`@bluff/game`), in the same pull request, so the web app and the bot use one copy. It's pure TypeScript with its tests.
+- **Shared rules.** The bid rules and the table mapper move from `apps/web/src/lib` to a small shared package, `packages/game` (`@busted/game`), in the same pull request, so the web app and the bot use one copy. It's pure TypeScript with its tests.
 - **In the web app.** The lobby gets **Quick game**. Play now offers the computer after 30 seconds without a human. Seats whose address is in `config/computer-players.ts` show the "Computer" badge.
 - **Tests:**
   - `strategy.test.ts`: odds against hand-computed cases, never an illegal bid, always calls an impossible bid, never calls a bid its own dice prove.

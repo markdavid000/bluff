@@ -5,7 +5,7 @@
 
 ## What is the problem?
 
-Chip balances in Bluff are private: nobody, not even the game, can read how many chips you have. That is good for privacy, but it means the game cannot simply check whether you can afford a table. Someone with no chips could join a table, pay nothing, and still win everyone else's chips.
+Chip balances in Busted are private: nobody, not even the game, can read how many chips you have. That is good for privacy, but it means the game cannot simply check whether you can afford a table. Someone with no chips could join a table, pay nothing, and still win everyone else's chips.
 
 ## What are we doing about it?
 

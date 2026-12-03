@@ -11,7 +11,7 @@ A batch of game fixes found in review. Players on their own wallet are only aske
 
 ## Changes
 
-- **Own wallets are the table keeper's last resort** (`use-table-keeper.ts`). Players whose moves Bluff pays for (a Privy embedded wallet) keep the duty moves (`confirmSeats`, `settleReveal`, `claimTimeout`, `cancelStuckReveal`, `cancelTable`, `cancelVerification`) on the usual staggered schedule, and the computer does too.
+- **Own wallets are the table keeper's last resort** (`use-table-keeper.ts`). Players whose moves Busted pays for (a Privy embedded wallet) keep the duty moves (`confirmSeats`, `settleReveal`, `claimTimeout`, `cancelStuckReveal`, `cancelTable`, `cancelVerification`) on the usual staggered schedule, and the computer does too.
   - A player on their own wallet waits a further 60 s (`OWN_WALLET_GRACE_MS`), and steps in only if the duty is still undone. A table of MetaMask players alone, with no computer, therefore never stalls.
   - When they do step in, a toast first says their wallet will ask them to confirm a move that keeps the table going.
   - The embedded-wallet check moved into `isSponsoredWallet` (`lib/active-wallet.ts`) and `useMovesSponsored` (`hooks/use-moves-sponsored.ts`), which `useSendMove` now uses too.

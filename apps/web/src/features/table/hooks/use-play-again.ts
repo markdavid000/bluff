@@ -1,6 +1,6 @@
 "use client";
 
-import { bluffAbi } from "@bluff/contracts";
+import { bluffAbi } from "@busted/contracts";
 import { useQueryClient } from "@tanstack/react-query";
 import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";
 import { useState } from "react";
@@ -18,7 +18,7 @@ import { isComputerPlayer } from "@/lib/computer-players";
 import { notify } from "@/lib/notify";
 import { tableCopy } from "../copy";
 import { type NewTable, newTableOffer } from "../lib/play-again";
-import { toTable } from "@bluff/game";
+import { toTable } from "@busted/game";
 
 const CHECK_EVERY_MS = 6_000;
 const LOOK_FOR_MS = 10 * 60 * 1000;

@@ -1,6 +1,6 @@
 "use client";
 
-import { bluffAbi, chipTokenAbi } from "@bluff/contracts";
+import { bluffAbi, chipTokenAbi } from "@busted/contracts";
 import { usePrivy } from "@privy-io/react-auth";
 import { useEncrypt } from "@zama-fhe/react-sdk";
 import { useEffect, useEffectEvent, useRef } from "react";

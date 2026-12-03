@@ -5,7 +5,7 @@
 
 ## What is the problem?
 
-Bluff has a team of computer players, each with its own wallet. The first time a computer is ever used, it needs some setting up first: it's given a little test money to pay for its moves, and it saves its name and face. On the test network that takes about a minute, and today the player who asked for the computer waits through all of it. That's why Mama Dice, on her first ever game, took almost two minutes to arrive, while Baba Dice, who had played before, came much sooner.
+Busted has a team of computer players, each with its own wallet. The first time a computer is ever used, it needs some setting up first: it's given a little test money to pay for its moves, and it saves its name and face. On the test network that takes about a minute, and today the player who asked for the computer waits through all of it. That's why Mama Dice, on her first ever game, took almost two minutes to arrive, while Baba Dice, who had played before, came much sooner.
 
 ## What are we doing about it?
 

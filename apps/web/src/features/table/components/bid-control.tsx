@@ -4,7 +4,7 @@ import { cn } from "cn";
 import type { Ref } from "react";
 import { ActionButton } from "@/components/shared/action-button";
 import { DieFace } from "@/components/shared/die";
-import { BID_FACES, type Bid } from "@bluff/game";
+import { BID_FACES, type Bid } from "@busted/game";
 import { tableCopy } from "../copy";
 import type { useBidChoice } from "../hooks/use-bid-choice";
 

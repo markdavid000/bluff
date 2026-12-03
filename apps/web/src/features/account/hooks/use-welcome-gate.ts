@@ -68,7 +68,7 @@ export function useWelcomeGate() {
         }
       },
       (error: unknown) => {
-        console.error("Bluff could not close the old session.", error);
+        console.error("Busted could not close the old session.", error);
         if (current) setCloseFailed(true);
       }
     );

@@ -1,5 +1,5 @@
 {
-  "name": "@bluff/web",
+  "name": "@busted/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -14,8 +14,8 @@
     "smoke": "./scripts/smoke.sh"
   },
   "dependencies": {
-    "@bluff/contracts": "workspace:*",
-    "@bluff/game": "workspace:*",
+    "@busted/contracts": "workspace:*",
+    "@busted/game": "workspace:*",
     "@privy-io/react-auth": "3.52.1",
     "@privy-io/wagmi": "4.0.20",
     "@react-three/drei": "10.7.9",

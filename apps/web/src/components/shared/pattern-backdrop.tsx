@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-const BACKDROP_PATTERN_ID = "bluff-pattern-backdrop";
+const BACKDROP_PATTERN_ID = "busted-pattern-backdrop";
 
 export function PatternBackdrop({ className }: { className?: string }) {
   const id = BACKDROP_PATTERN_ID;

@@ -97,8 +97,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @bluff/contracts coverage
-      - run: pnpm --filter @bluff/contracts coverage:check
+      - run: pnpm --filter @busted/contracts coverage
+      - run: pnpm --filter @busted/contracts coverage:check
 
   slither:
     name: slither
@@ -117,7 +117,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pip install slither-analyzer==0.11.6
       - name: slither (fails on medium or higher)
-        run: pnpm --filter @bluff/contracts slither
+        run: pnpm --filter @busted/contracts slither
 
   upgrade-safety:
     name: upgrade safety
@@ -133,7 +133,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm compile
       - name: storage layout against the deployed Sepolia contracts
-        run: pnpm --filter @bluff/contracts validate-layout:sepolia
+        run: pnpm --filter @busted/contracts validate-layout:sepolia
 
   build:
     name: build and smoke test
@@ -160,8 +160,8 @@ jobs:
         run: echo "SESSION_SECRET=$(openssl rand -base64 48 | tr -d '\n')" >> "$GITHUB_ENV"
       - run: pnpm compile
       - run: pnpm build
-      - run: pnpm --filter @bluff/web smoke
-      - run: pnpm --filter @bluff/bot smoke
+      - run: pnpm --filter @busted/web smoke
+      - run: pnpm --filter @busted/bot smoke
 
   secrets:
     name: secrets

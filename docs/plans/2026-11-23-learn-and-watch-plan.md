@@ -59,7 +59,7 @@ Three, each usable on its own and each through `pnpm preflight`:
  /fairness (phone)
 ┌──────────────────────────────┐
 │ ▓▓ pattern frame ▓▓▓▓▓▓▓▓▓▓▓ │
-│  Why Bluff is fair            │
+│  Why Busted is fair          │
 │ ┌──────────────────────────┐ │
 │ │ 🔒 Nobody can see your   │ │
 │ │ dice, not even us.       │ │

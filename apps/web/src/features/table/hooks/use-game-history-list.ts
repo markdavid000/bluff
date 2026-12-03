@@ -1,6 +1,6 @@
 "use client";
 
-import { bluffAbi } from "@bluff/contracts";
+import { bluffAbi } from "@busted/contracts";
 import { usePrivy } from "@privy-io/react-auth";
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -19,7 +19,7 @@ import {
   mergeGames,
 } from "../lib/game-log";
 import { type GameLogMemory, rememberGames, rememberedGames } from "../lib/remembered-games";
-import { toTable } from "@bluff/game";
+import { toTable } from "@busted/game";
 
 const PAGE = 20;
 const SPAN = 50_000n;

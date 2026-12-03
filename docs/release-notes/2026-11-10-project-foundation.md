@@ -5,9 +5,9 @@ base: dev
 scenario-impact: none
 ---
 
-# Project foundation: the Bluff workspace, tooling and docs
+# Project foundation: the Busted workspace, tooling and docs
 
-Bluff now has its repository: the web app and the contracts side by side, the same structure and gates as New Markets, and the documents every contributor reads first. Players see a front page that explains the game.
+Busted now has its repository: the web app and the contracts side by side, the same structure and gates as New Markets, and the documents every contributor reads first. Players see a front page that explains the game.
 
 ## Changes
 

@@ -10,14 +10,14 @@ const CHARACTERS = "0123456789abcdefghijklmnopqrstuvwxyz";
 describe("table links", () => {
   it("puts every table on its own page", () => {
     expect(tablePath(12n)).toBe("/table/12");
-    expect(tableLink("https://bluff.example", 12n)).toBe("https://bluff.example/table/12");
+    expect(tableLink("https://busted.example", 12n)).toBe("https://busted.example/table/12");
   });
 
   it("writes every code at the same length with a check on the end", () => {
     expect(SMALL_TEXT).toHaveLength(16);
     expect(SMALL_TEXT.slice(0, 13)).toBe(SMALL.toString(36).padStart(13, "0"));
-    expect(tableLink("https://bluff.example", 12n, SMALL)).toBe(
-      `https://bluff.example/table/12#${SMALL_TEXT}`
+    expect(tableLink("https://busted.example", 12n, SMALL)).toBe(
+      `https://busted.example/table/12#${SMALL_TEXT}`
     );
   });
 
@@ -37,18 +37,18 @@ describe("table links", () => {
   });
 
   it("carries a private table's code after the #, where it never reaches a server", () => {
-    expect(tableLink("https://bluff.example", 182915736201844n, CODE)).toMatch(
-      new RegExp(`^https://bluff\\.example/table/182915736201844#${CODE.toString(36)}[0-9a-z]{3}$`)
+    expect(tableLink("https://busted.example", 182915736201844n, CODE)).toMatch(
+      new RegExp(`^https://busted\\.example/table/182915736201844#${CODE.toString(36)}[0-9a-z]{3}$`)
     );
-    expect(tableLink("https://bluff.example", 12n, null)).toBe("https://bluff.example/table/12");
+    expect(tableLink("https://busted.example", 12n, null)).toBe("https://busted.example/table/12");
   });
 
   it.each([
-    ["https://bluff.example/table/12", 12n],
+    ["https://busted.example/table/12", 12n],
     ["http://localhost:3002/table/7?from=invite", 7n],
     ["/table/42", 42n],
-    ["https://bluff.example/table/9/", 9n],
-    ["https://bluff.example/table/182915736201844", 182915736201844n],
+    ["https://busted.example/table/9/", 9n],
+    ["https://busted.example/table/182915736201844", 182915736201844n],
     ["  42 ", 42n],
     ["#9", 9n],
   ])("reads %s", (input, id) => {
@@ -56,7 +56,7 @@ describe("table links", () => {
   });
 
   it("reads the code from a pasted private link", () => {
-    expect(parseInvite(tableLink("https://bluff.example", 42n, CODE))).toEqual({
+    expect(parseInvite(tableLink("https://busted.example", 42n, CODE))).toEqual({
       id: 42n,
       code: CODE,
     });
@@ -69,9 +69,9 @@ describe("table links", () => {
     "/table/0",
     "-3",
     "abc",
-    "https://bluff.example/play",
-    "https://bluff.example/table/x",
-    "https://bluff.example/tables/12",
+    "https://busted.example/play",
+    "https://busted.example/table/x",
+    "https://busted.example/tables/12",
     "1e3",
     "1234567890123456",
     "/table/281474976710656",

@@ -1,6 +1,6 @@
 export const accountCopy = {
   signInTitle: "Sit down and play",
-  welcomeTitle: "Bluff",
+  welcomeTitle: "Busted",
   welcomeTagline: "Roll in secret. Bid boldly. Call out the liars.",
   welcomeSteps: [
     { title: "Roll in secret", body: "Your dice are hidden. Only you can see them." },

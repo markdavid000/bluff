@@ -1,6 +1,6 @@
 "use client";
 
-import { bluffAbi } from "@bluff/contracts";
+import { bluffAbi } from "@busted/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { getAbiItem } from "viem";
 import { contracts, historyClient } from "@/config/chain";

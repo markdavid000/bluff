@@ -1,4 +1,4 @@
-import { type KeeperAction, type Table, keeperDuty } from "@bluff/game";
+import { type KeeperAction, type Table, keeperDuty } from "@busted/game";
 import type { Address, Hex } from "viem";
 import type { Log } from "./log";
 import { facesFrom } from "./own-dice";

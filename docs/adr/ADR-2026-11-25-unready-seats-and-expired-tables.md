@@ -98,7 +98,7 @@ The maintainer chose to lower the required headroom to 256 bytes, which leaves 3
   - a squatter can no longer hold a paid or free table hostage;
   - dead tables leave the lobby and release their buy-ins without waiting for their players.
 - **Costs:**
-  - one upgrade of `Bluff` on Sepolia, sent by the maintainer from the deployer key (`pnpm --filter @bluff/contracts upgrade:sepolia --contract Bluff`); the agent never handles that key;
+  - one upgrade of `Bluff` on Sepolia, sent by the maintainer from the deployer key (`pnpm --filter @busted/contracts upgrade:sepolia --contract Bluff`); the agent never handles that key;
   - a new host control in the waiting room.
 - **Hosts gain power** to remove guests who haven't pressed Ready. That's acceptable: they already choose who to invite, and a ready guest can't be removed.
 - **Unchanged:** dice confidentiality, payouts, the game itself, `BluffCashier`, `BluffInvites`, `ChipFaucet`, and the computer service (it's never removed, because it's ready as soon as it sits down).

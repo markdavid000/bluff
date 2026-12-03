@@ -4,7 +4,7 @@ import { SECURITY_HEADERS } from "./src/config/security-headers";
 const nextConfig: NextConfig = {
   reactCompiler: true,
   agentRules: false,
-  transpilePackages: ["@bluff/contracts", "@bluff/game"],
+  transpilePackages: ["@busted/contracts", "@busted/game"],
   async headers() {
     return [{ source: "/(.*)", headers: SECURITY_HEADERS }];
   },

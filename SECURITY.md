@@ -19,7 +19,7 @@ The issues we most want to hear about:
 
 Only the code on `main`, deployed to production, and the contracts deployed from it to Sepolia are supported. Fixes ship from `main`.
 
-Bluff runs on the Sepolia test network with practice chips only. The contracts are not audited and must not be deployed to a network that holds real value without an audit.
+Busted runs on the Sepolia test network with practice chips only. The contracts are not audited and must not be deployed to a network that holds real value without an audit.
 
 ## Handling secrets
 

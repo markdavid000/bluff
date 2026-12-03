@@ -6,7 +6,7 @@
 
 ## Context
 
-Almost all of Bluff's state lives in the contract: tables, players, turns, bids, dice counts, chip balances. It changes when any player acts, and every player's screen must follow within moments. Player actions are slow by nature: a Sepolia block is about 12 seconds, and a public reveal adds a relayer round trip. The owner's requirement is that feedback appears and leaves at the right moment and the app never feels stuck.
+Almost all of Busted's state lives in the contract: tables, players, turns, bids, dice counts, chip balances. It changes when any player acts, and every player's screen must follow within moments. Player actions are slow by nature: a Sepolia block is about 12 seconds, and a public reveal adds a relayer round trip. The owner's requirement is that feedback appears and leaves at the right moment and the app never feels stuck.
 
 The Zama React SDK (`@zama-fhe/react-sdk` 3.7.x) is built on TanStack Query and integrates with wagmi, which is itself built on TanStack Query.
 
@@ -15,7 +15,7 @@ The Zama React SDK (`@zama-fhe/react-sdk` 3.7.x) is built on TanStack Query and 
 ### State
 
 - **Redux Toolkit.** A general store, but the data is remote; we would rebuild caching, refetching and invalidation that TanStack Query already provides.
-- **Zustand.** Small and pleasant for client-only state; Bluff has very little client-only state that crosses components.
+- **Zustand.** Small and pleasant for client-only state; Busted has very little client-only state that crosses components.
 - **React Context.** Fine for providers; re-renders every consumer on change and has no cache.
 - **TanStack Query (through wagmi and the Zama SDK).** One cache for contract reads, encrypted reads and reveals; keys, invalidation, polling, optimistic updates, `keepPreviousData`. Already required by both SDKs.
 

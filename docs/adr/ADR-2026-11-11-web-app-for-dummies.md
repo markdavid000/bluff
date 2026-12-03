@@ -8,7 +8,7 @@ The game itself is finished and running on the practice network. Now we build th
 
 ## The decisions, one by one
 
-**Our own line to the network.** Today we use a free public connection that everyone shares. In testing, it sometimes answered with slightly old information, like a scoreboard that's a few seconds behind. We'll get Bluff its own connection, with a backup that takes over automatically if the first one has trouble. The app also always remembers the newest moment it has seen, and never shows anything older. So the screen never jumps back to a turn that already happened.
+**Our own line to the network.** Today we use a free public connection that everyone shares. In testing, it sometimes answered with slightly old information, like a scoreboard that's a few seconds behind. We'll get Busted its own connection, with a backup that takes over automatically if the first one has trouble. The app also always remembers the newest moment it has seen, and never shows anything older. So the screen never jumps back to a turn that already happened.
 
 **Keeping a table moving without anyone pressing buttons.** Some steps belong to nobody: revealing the dice after a call, checking everyone paid, removing a player who stopped playing. Every player's app is ready to do these. To stop all of them doing it at once, they take turns: one player's app goes first, and the others only step in a few seconds later if it still hasn't happened. A game keeps going as long as anyone at the table has it open.
 

@@ -1,7 +1,7 @@
 export const fairnessCopy = {
-  title: "Why Bluff is fair",
+  title: "Why Busted is fair",
   intro:
-    "Bluff keeps every die secret until a bluff is called, using Zama's fully homomorphic encryption (FHE) on Ethereum's Sepolia test network. Here is how, and how to check it yourself.",
+    "Busted keeps every die secret until a bluff is called, using Zama's fully homomorphic encryption (FHE) on Ethereum's Sepolia test network. Here is how, and how to check it yourself.",
   how: "How it works",
   points: [
     {
@@ -39,7 +39,7 @@ export const fairnessCopy = {
   check:
     "Every contract is verified on Etherscan, so its source is public, and so are the tests that prove the points above.",
   contracts: {
-    bluff: "Bluff, the game",
+    bluff: "Bluff, the game contract",
     cashier: "BluffCashier, the buy-ins and payouts",
     invites: "BluffInvites, private table links",
     faucet: "ChipFaucet, practice chips and profiles",

@@ -1,6 +1,6 @@
 import { Quaternion, Vec3 } from "cannon-es";
 import { describe, expect, it } from "vitest";
-import type { Face } from "@bluff/game";
+import type { Face } from "@busted/game";
 import { FACE_NORMALS, faceUpRotation, turnBetween } from "./dice-geometry";
 
 const FACES: readonly Face[] = [1, 2, 3, 4, 5, 6];

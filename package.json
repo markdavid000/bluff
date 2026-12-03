@@ -1,10 +1,10 @@
 {
-  "name": "bluff",
+  "name": "busted",
   "private": true,
   "scripts": {
-    "dev": "pnpm --filter @bluff/web dev",
-    "build": "pnpm --filter @bluff/web build && pnpm --filter @bluff/bot build",
-    "compile": "pnpm --filter @bluff/contracts compile",
+    "dev": "pnpm --filter @busted/web dev",
+    "build": "pnpm --filter @busted/web build && pnpm --filter @busted/bot build",
+    "compile": "pnpm --filter @busted/contracts compile",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "pnpm -r lint",

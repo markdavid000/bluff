@@ -1,6 +1,6 @@
 "use client";
 
-import { bluffInvitesAbi } from "@bluff/contracts";
+import { bluffInvitesAbi } from "@busted/contracts";
 import { useDecryptValues } from "@zama-fhe/react-sdk";
 import { zeroHash } from "viem";
 import { useReadContract } from "wagmi";

@@ -11,13 +11,13 @@ PR 8-2 of the [computer player plan](../plans/2026-11-18-computer-player-plan.md
 
 ## Changes
 
-- **New `apps/bot` (`@bluff/bot`):** pure decision modules, and a thin chain adapter.
+- **New `apps/bot` (`@busted/bot`):** pure decision modules, and a thin chain adapter.
   - **`strategy.ts`:**
     - opens with the biggest bid that's at least even odds;
     - calls below a 35% chance, or when no raise exists;
     - raises to the most likely bid, with the lower one winning ties;
     - bluffs on 15% of raises, on a face it holds none of.
-    - It's built on `@bluff/game`'s `legalBids` and `bidChance`.
+    - It's built on `@busted/game`'s `legalBids` and `bidChance`.
   - **`seat-policy.ts`:** joins only a free, public, waiting 2-seat table with one player and at least a minute before its waiting deadline.
   - **`seat-intent.ts` and `seat-runner.ts`:** one seat's life.
     - It gets ready (again after a reopen), and leaves if alone or not started within 5 minutes.

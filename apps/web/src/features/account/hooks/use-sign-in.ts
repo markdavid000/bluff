@@ -1,6 +1,6 @@
 "use client";
 
-import { chipFaucetAbi } from "@bluff/contracts";
+import { chipFaucetAbi } from "@busted/contracts";
 import { useCreateWallet, useLogin, useLoginWithOAuth, usePrivy } from "@privy-io/react-auth";
 import { useEffect, useEffectEvent, useState } from "react";
 import type { Address } from "viem";

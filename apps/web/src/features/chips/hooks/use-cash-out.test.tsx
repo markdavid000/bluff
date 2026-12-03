@@ -1,4 +1,4 @@
-import { chipTokenAbi } from "@bluff/contracts";
+import { chipTokenAbi } from "@busted/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";

@@ -52,7 +52,7 @@ describe("session token", () => {
       .sign(key);
     const noPlayer = await new SignJWT({})
       .setProtectedHeader({ alg: "HS256" })
-      .setIssuer("bluff")
+      .setIssuer("busted")
       .setExpirationTime("1h")
       .sign(key);
     expect(await checkSessionToken(otherIssuer, SECRET)).toEqual({ status: "invalid" });

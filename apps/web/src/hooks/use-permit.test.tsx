@@ -107,7 +107,7 @@ describe("usePermit", () => {
     await waitFor(() => expect(result.current.status).toBe("needed"));
   });
 
-  it("signs once, without asking, for a wallet Bluff made", async () => {
+  it("signs once, without asking, for a wallet Busted made", async () => {
     const { result, rerender } = render(true);
     rerender();
     rerender();

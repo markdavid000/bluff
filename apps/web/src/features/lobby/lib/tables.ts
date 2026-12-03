@@ -1,4 +1,4 @@
-import type { bluffAbi } from "@bluff/contracts";
+import type { bluffAbi } from "@busted/contracts";
 import type { Address, ContractFunctionReturnType } from "viem";
 import { type KnownBalance, ONE_CHIP, formatChips, whyUnaffordable } from "@/lib/chips";
 import { isComputerPlayer } from "@/lib/computer-players";

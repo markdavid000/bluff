@@ -1,5 +1,5 @@
-import { CHAIN_LAG_MS, COMPUTER_WAIT_MS, type Table } from "@bluff/game";
-import { NO_DICE, NO_GAME } from "@bluff/game/testing";
+import { CHAIN_LAG_MS, COMPUTER_WAIT_MS, type Table } from "@busted/game";
+import { NO_DICE, NO_GAME } from "@busted/game/testing";
 import { describe, expect, it } from "vitest";
 import { seatIntent } from "./seat-intent";
 

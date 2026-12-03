@@ -5,7 +5,7 @@
 
 ## What is the problem?
 
-Everything in a game of Bluff (whose turn it is, the last bid, who has how many dice) is stored on the blockchain, not on our website. Every player's screen has to keep up with it. And every move takes a few seconds to be confirmed, so without care the game would feel slow or frozen.
+Everything in a game of Busted (whose turn it is, the last bid, who has how many dice) is stored on the blockchain, not on our website. Every player's screen has to keep up with it. And every move takes a few seconds to be confirmed, so without care the game would feel slow or frozen.
 
 ## What are we doing about it?
 

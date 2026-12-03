@@ -1,6 +1,6 @@
 # Contract reference
 
-The reference for Bluff's contracts: what each one does, every external function, its events and errors, who can read which encrypted value, the owner's powers, and how upgrades work. It stands in for NatSpec, which this repository does not use (see [Comments](engineering-standards.md#comments)).
+The reference for Busted's contracts: what each one does, every external function, its events and errors, who can read which encrypted value, the owner's powers, and how upgrades work. It stands in for NatSpec, which this repository does not use (see [Comments](engineering-standards.md#comments)).
 
 Deployed addresses live in [`packages/contracts/deployments/sepolia.json`](../packages/contracts/deployments/sepolia.json), the single source the web app reads.
 
@@ -14,6 +14,8 @@ Deployed addresses live in [`packages/contracts/deployments/sepolia.json`](../pa
 | `BluffCashier` | Every chip: the pay-and-join callback, encrypted payments and pots, refunds, payouts.        | `Bluff`, the chip token          |
 | `BluffInvites` | Each private table's encrypted invite code, players' tries at it, and who is invited.        | `Bluff`                          |
 | `ChipFaucet`   | Daily practice chips and nicknames.                                                          | The chip token and its mock USDT |
+
+The contracts keep their original internal name, `Bluff`, from before the product was renamed Busted on 2026-12-03, because renaming deployed contracts would mean upgrading them and moving their stored data.
 
 All four are UUPS proxies with `Ownable2Step`, a pause switch and `version()`. Their state lives in ERC-7201 namespaces: `bluff.storage.Bluff`, `bluff.storage.BluffCashier`, `bluff.storage.BluffInvites` and `bluff.storage.ChipFaucet`.
 
@@ -99,7 +101,7 @@ Errors: `UnauthorizedCallback`, `InvalidCallbackData`, `NotBluff`, `ZeroAddress`
 Also, from 1.2.0:
 
 - `isNicknameTaken(nickname, asker)` is true when someone other than `asker` holds the name, ignoring letter case. The app checks it while a player types.
-- `reserveExistingNicknames(players)` (owner) reserves nicknames set before 1.2.0, first holder first, and skips duplicates. Run it once after the upgrade with `pnpm --filter @bluff/contracts exec hardhat reserve-nicknames --network sepolia`, which finds every player from `NicknameSet` events and lists the duplicates. It searches logs 5,000 blocks at a time, which free Alchemy and publicnode can't serve, so point that one run at an RPC that can, for example `HARDHAT_VAR_SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co`. It ran on 2026-11-16 and reserved 3 nicknames, with no duplicates.
+- `reserveExistingNicknames(players)` (owner) reserves nicknames set before 1.2.0, first holder first, and skips duplicates. Run it once after the upgrade with `pnpm --filter @busted/contracts exec hardhat reserve-nicknames --network sepolia`, which finds every player from `NicknameSet` events and lists the duplicates. It searches logs 5,000 blocks at a time, which free Alchemy and publicnode can't serve, so point that one run at an RPC that can, for example `HARDHAT_VAR_SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co`. It ran on 2026-11-16 and reserved 3 nicknames, with no duplicates.
 
 Events: `ChipsClaimed`, `NicknameSet`, `NicknameReserved`, `AvatarSet`. Errors: `ClaimTooSoon`, `InvalidNickname`, `NicknameTaken`, `InvalidAvatar`, `InvalidAvatarImage`, `ZeroAddress`. Version 1.1.0 adds avatars and 1.2.0 adds unique nicknames ([ADR-2026-11-16-unique-nicknames](adr/ADR-2026-11-16-unique-nicknames.md)); both only append to `bluff.storage.ChipFaucet`.
 
@@ -191,7 +193,7 @@ A public RPC can answer a read, or estimate gas, from a block older than the one
 
 1. Change the contract, keeping storage append-only inside its ERC-7201 struct. Bump `version()`. Add a `reinitializer(n)` only if new state needs setting.
 2. Run `pnpm preflight`. CI validates the new layout against the deployed one.
-3. Run `pnpm --filter @bluff/contracts upgrade:sepolia --contract <Bluff|BluffCashier|BluffInvites|ChipFaucet>`. It refuses an unsafe layout, records the new implementation and verifies it on Etherscan.
+3. Run `pnpm --filter @busted/contracts upgrade:sepolia --contract <Bluff|BluffCashier|BluffInvites|ChipFaucet>`. It refuses an unsafe layout, records the new implementation and verifies it on Etherscan.
 4. Commit `deployments/sepolia.json` and `.openzeppelin/sepolia.json`, with a release note.
 
 ## Accepted static analysis findings

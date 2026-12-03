@@ -1,6 +1,6 @@
 "use client";
 
-import { chipFaucetAbi } from "@bluff/contracts";
+import { chipFaucetAbi } from "@busted/contracts";
 import { usePrivy } from "@privy-io/react-auth";
 import { useReadContracts } from "wagmi";
 import { contracts } from "@/config/chain";
