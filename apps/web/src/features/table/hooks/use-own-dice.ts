@@ -1,6 +1,6 @@
 "use client";
 
-import { bluffAbi } from "@bluff/contracts";
+import { bluffAbi } from "@busted/contracts";
 import { useDecryptValues } from "@zama-fhe/react-sdk";
 import { useState } from "react";
 import type { Address, Hex } from "viem";
@@ -8,7 +8,7 @@ import { useReadContract } from "wagmi";
 import { contracts } from "@/config/chain";
 import { useBlockClock } from "@/hooks/use-block-clock";
 import { usePermit } from "@/hooks/use-permit";
-import type { Face } from "@bluff/game";
+import type { Face } from "@busted/game";
 import { tableCopy } from "../copy";
 
 const LAST_DIE_VALUE = 5;

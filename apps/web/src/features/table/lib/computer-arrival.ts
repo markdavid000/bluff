@@ -1,4 +1,4 @@
-import type { TableStatus } from "@bluff/game";
+import type { TableStatus } from "@busted/game";
 import type { ComputerCall } from "@/hooks/use-computer-call";
 import { isComputerPlayer } from "@/lib/computer-players";
 import { tableCopy } from "../copy";

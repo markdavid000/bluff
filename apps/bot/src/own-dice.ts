@@ -1,4 +1,4 @@
-import type { Face } from "@bluff/game";
+import type { Face } from "@busted/game";
 
 const FACE_OF_STORED: readonly Face[] = [1, 2, 3, 4, 5, 6];
 

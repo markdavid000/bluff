@@ -1,5 +1,5 @@
-import type { Table } from "@bluff/game";
-import { NO_DICE, NO_GAME } from "@bluff/game/testing";
+import type { Table } from "@busted/game";
+import { NO_DICE, NO_GAME } from "@busted/game/testing";
 import type { Address } from "viem";
 import { describe, expect, it } from "vitest";
 import { MoveRefused, MoveReverted, TableMissing } from "./chain-errors";

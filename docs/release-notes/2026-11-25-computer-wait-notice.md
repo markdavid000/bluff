@@ -11,7 +11,7 @@ Builds the approved [ADR-2026-11-25-computer-wait-notice](../adr/ADR-2026-11-25-
 
 ## Changes
 
-- **`COMPUTER_WAIT_MS`** (5 minutes) moves to `@bluff/game`. The computer service uses it in place of its own `PARKING_LIMIT_MS`, with the same value and the same rule, and the web reads the same number for its wording.
+- **`COMPUTER_WAIT_MS`** (5 minutes) moves to `@busted/game`. The computer service uses it in place of its own `PARKING_LIMIT_MS`, with the same value and the same rule, and the web reads the same number for its wording.
 - **While a computer sits at a table that hasn't started,** the waiting room says: "Baba Dice waits about 5 minutes for the game to start."
 - **When a computer leaves a waiting table,** the notice says "Baba Dice left because the game didn't start", in place of "Baba Dice left the table". People leaving and the game in play keep their messages.
 - **Call the computer back** appears in the empty seat and beside Copy invite link once a computer has left, while the table still waits and has a free seat. It asks the computer service again for this table, through the same arrival flow as Play the computer ("The computer is joining…"), and hides while a computer is on its way.

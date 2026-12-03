@@ -1,4 +1,4 @@
-import { sepoliaDeployment } from "@bluff/contracts";
+import { sepoliaDeployment } from "@busted/contracts";
 import { createPublicClient, fallback, http } from "viem";
 import { sepolia } from "viem/chains";
 import { publicEnv } from "./env";

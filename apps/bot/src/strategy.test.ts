@@ -1,4 +1,4 @@
-import { type Bid, type Face, isHigher, isValidFace, isValidQuantity } from "@bluff/game";
+import { type Bid, type Face, isHigher, isValidFace, isValidQuantity } from "@busted/game";
 import { describe, expect, it } from "vitest";
 import { STRATEGY, chooseMove } from "./strategy";
 

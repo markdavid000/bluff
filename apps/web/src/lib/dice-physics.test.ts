@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Face } from "@bluff/game";
+import type { Face } from "@busted/game";
 import { flatness, shownFace, throwDice } from "./dice-physics";
 import { seededRandom } from "./random";
 

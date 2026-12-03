@@ -1,4 +1,4 @@
-import { chipFaucetAbi, chipTokenAbi } from "@bluff/contracts";
+import { chipFaucetAbi, chipTokenAbi } from "@busted/contracts";
 import { renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetBlocks, newestBlock } from "@/lib/block-clock";

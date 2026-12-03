@@ -1,4 +1,4 @@
-import type { Table } from "@bluff/game";
+import type { Table } from "@busted/game";
 import { isComputerPlayer } from "@/lib/computer-players";
 
 export interface LiveGame {

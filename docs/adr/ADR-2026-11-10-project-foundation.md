@@ -31,7 +31,7 @@ The owner wants the codebase to follow the standards of the New Markets frontend
 
 ## Decision
 
-- One pnpm workspace: `apps/web` (`@bluff/web`) and `packages/contracts` (`@bluff/contracts`). No Turborepo.
+- One pnpm workspace: `apps/web` (`@busted/web`) and `packages/contracts` (`@busted/contracts`). No Turborepo.
 - Web: Next.js 16.4 App Router, React 19.3 with the React Compiler, TypeScript strict, Tailwind CSS v4, shadcn/ui, Vitest. Layers and lint boundaries copied from New Markets, plus a `components/shared/` layer for reusable composites.
 - Contracts: Zama's Hardhat template on Hardhat 2.29, `@fhevm/solidity` 0.11.1 and the matching plugin, mock and relayer versions; Solidity 0.8.27, `cancun`; solhint with custom errors required.
 - Hosting: Cloudflare Workers via OpenNext, `bluff` and `bluff-staging`.

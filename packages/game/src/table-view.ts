@@ -1,4 +1,4 @@
-import type { bluffAbi } from "@bluff/contracts";
+import type { bluffAbi } from "@busted/contracts";
 import type { Address, ContractFunctionReturnType } from "viem";
 import { type Bid, isValidFace } from "./bid-rules";
 

@@ -1,4 +1,4 @@
-import { sepoliaDeployment } from "@bluff/contracts";
+import { sepoliaDeployment } from "@busted/contracts";
 import { describe, expect, it } from "vitest";
 import { codeLinks, contractLinks } from "./check-links";
 

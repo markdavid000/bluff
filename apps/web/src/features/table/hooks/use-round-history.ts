@@ -1,11 +1,11 @@
 "use client";
 
-import { bluffAbi } from "@bluff/contracts";
+import { bluffAbi } from "@busted/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { getAbiItem } from "viem";
 import { contracts, gameClient } from "@/config/chain";
 import { type HistoryRound, roundHistory, withCurrentBid } from "../lib/round-history";
-import type { Bid, Table } from "@bluff/game";
+import type { Bid, Table } from "@busted/game";
 
 const LOOK_BACK_BLOCKS = 400n;
 const CHECK_EVERY_MS = 10_000;

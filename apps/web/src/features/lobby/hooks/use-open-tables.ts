@@ -1,6 +1,6 @@
 "use client";
 
-import { bluffAbi } from "@bluff/contracts";
+import { bluffAbi } from "@busted/contracts";
 import { usePrivy } from "@privy-io/react-auth";
 import { usePublicClient, useReadContract } from "wagmi";
 import { contracts, gameChain } from "@/config/chain";

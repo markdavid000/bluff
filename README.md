@@ -364,7 +364,7 @@ cp apps/bot/.env.example apps/bot/.env.local
 
 ```bash
 pnpm compile
-pnpm --filter @bluff/bot build
+pnpm --filter @busted/bot build
 cd apps/bot && node --env-file=.env.local dist/main.js
 ```
 
@@ -376,7 +376,7 @@ Computer opponents from your own phrase have different addresses from the list i
 
 ```bash
 pnpm build
-pnpm --filter @bluff/web start --port 3002
+pnpm --filter @busted/web start --port 3002
 ```
 
 ### 7.8 Optional: deploy your own contracts
@@ -413,7 +413,7 @@ The contract tests need no keys and no network: they run against Zama's FHEVM mo
 | [`limits.test.ts`](packages/contracts/test/unit/limits.test.ts)                                                                                          | Every action stays within Zama's per-transaction FHE cost limits, and `Bluff` stays under the contract size limit                                                                                                            |
 | [`invariants.test.ts`](packages/contracts/test/unit/invariants.test.ts)                                                                                  | Seeded random games never break the rules or lose chips                                                                                                                                                                      |
 
-Live end-to-end games on Sepolia: `pnpm --filter @bluff/contracts test:sepolia`. It needs a funded deployer phrase.
+Live end-to-end games on Sepolia: `pnpm --filter @busted/contracts test:sepolia`. It needs a funded deployer phrase.
 
 **Every pull request is checked in CI:**
 
@@ -429,13 +429,13 @@ Live end-to-end games on Sepolia: `pnpm --filter @bluff/contracts test:sepolia`.
 
 ## 9. Repository layout
 
-| Path                                       | Package            | What it is                                                               |
-| ------------------------------------------ | ------------------ | ------------------------------------------------------------------------ |
-| [`apps/web`](apps/web)                     | `@bluff/web`       | The game players use (Next.js)                                           |
-| [`apps/bot`](apps/bot)                     | `@bluff/bot`       | The computer opponent service (Node, on Fly.io)                          |
-| [`packages/contracts`](packages/contracts) | `@bluff/contracts` | The Solidity contracts, tests, deploy and upgrade tasks                  |
-| [`packages/game`](packages/game)           | `@bluff/game`      | Game rules shared by the website and the computer                        |
-| [`docs`](docs)                             | —                  | Architecture, contract reference, decisions (ADRs), plans, release notes |
+| Path                                       | Package             | What it is                                                               |
+| ------------------------------------------ | ------------------- | ------------------------------------------------------------------------ |
+| [`apps/web`](apps/web)                     | `@busted/web`       | The game players use (Next.js)                                           |
+| [`apps/bot`](apps/bot)                     | `@busted/bot`       | The computer opponent service (Node, on Fly.io)                          |
+| [`packages/contracts`](packages/contracts) | `@busted/contracts` | The Solidity contracts, tests, deploy and upgrade tasks                  |
+| [`packages/game`](packages/game)           | `@busted/game`      | Game rules shared by the website and the computer                        |
+| [`docs`](docs)                             | —                   | Architecture, contract reference, decisions (ADRs), plans, release notes |
 
 ```
 apps/web/src/

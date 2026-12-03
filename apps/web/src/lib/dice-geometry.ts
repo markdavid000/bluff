@@ -1,4 +1,4 @@
-import type { Face } from "@bluff/game";
+import type { Face } from "@busted/game";
 
 export type Vector = readonly [number, number, number];
 

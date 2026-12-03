@@ -1,6 +1,6 @@
 "use client";
 
-import { bluffAbi } from "@bluff/contracts";
+import { bluffAbi } from "@busted/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { contracts, gameClient } from "@/config/chain";
 import { type RoundResult, toRoundResult } from "./use-table-events";

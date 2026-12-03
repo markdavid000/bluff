@@ -1,6 +1,6 @@
 "use client";
 
-import { chipTokenAbi } from "@bluff/contracts";
+import { chipTokenAbi } from "@busted/contracts";
 import { usePrivy } from "@privy-io/react-auth";
 import { useQuery } from "@tanstack/react-query";
 import { type Address, type Hex, type PublicClient, getAbiItem, isAddressEqual } from "viem";

@@ -17,7 +17,7 @@ Bluff, BluffCashier and ChipFaucet are deployed on Sepolia behind upgradeable pr
   - `confidentiality.test.ts` proves the owner, other players and outsiders cannot read dice, payments, pots, balances or payouts that are not theirs.
   - `limits.test.ts` proves the FHEVM mock enforces Zama's per-transaction HCU limits. With `HcuBurnerMock`, both the depth and total limits trip, so every other test runs within budget.
   - `invariants.test.ts` plays eight seeded random games and checks seats, dice and status after every move.
-- `test/sepolia/full-game.ts` (`pnpm --filter @bluff/contracts test:sepolia`) plays a free round and a paid game on Sepolia with two accounts and prints each step's time. Every read is pinned to the last mined block, and each move waits for the node to reach it, because the public RPC can answer from an older block.
+- `test/sepolia/full-game.ts` (`pnpm --filter @busted/contracts test:sepolia`) plays a free round and a paid game on Sepolia with two accounts and prints each step's time. Every read is pinned to the last mined block, and each move waits for the node to reach it, because the public RPC can answer from an older block.
 - `validate-layout` task (`validate-layout:sepolia`) and a new `upgrade safety` CI job, required by `quality`. Together they check the current source is a safe upgrade of each deployed proxy.
 - The deploy task waits for 2 confirmations on live networks, retries reading the implementation address, and skips Etherscan verification when no key is set. The upgrade task does the same.
 - `pnpm test` runs only `test/unit`; the Sepolia suite runs on demand.

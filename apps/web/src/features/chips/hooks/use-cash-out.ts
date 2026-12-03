@@ -1,6 +1,6 @@
 "use client";
 
-import { chipTokenAbi, dollarTokenAbi } from "@bluff/contracts";
+import { chipTokenAbi, dollarTokenAbi } from "@busted/contracts";
 import { usePrivy } from "@privy-io/react-auth";
 import { useQueryClient } from "@tanstack/react-query";
 import { useDecryptPublicValues, useEncrypt } from "@zama-fhe/react-sdk";

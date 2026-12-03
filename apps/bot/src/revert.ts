@@ -1,4 +1,4 @@
-import { bluffAbi, chipFaucetAbi } from "@bluff/contracts";
+import { bluffAbi, chipFaucetAbi } from "@busted/contracts";
 import {
   BaseError,
   ContractFunctionRevertedError,

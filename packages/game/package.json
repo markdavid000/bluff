@@ -1,5 +1,5 @@
 {
-  "name": "@bluff/game",
+  "name": "@busted/game",
   "private": true,
   "type": "module",
   "exports": {
@@ -12,7 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@bluff/contracts": "workspace:*",
+    "@busted/contracts": "workspace:*",
     "viem": "2.57.17"
   },
   "devDependencies": {

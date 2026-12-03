@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Face } from "@bluff/game";
+import type { Face } from "@busted/game";
 import { seatLayout } from "../lib/seat-layout";
 import { loadDicePhysics } from "./use-dice-throw";
 import { DICE_WAIT_MS, OTHERS_SHAKE_MS, SHAKE_MS, useGameBoard } from "./use-game-board";

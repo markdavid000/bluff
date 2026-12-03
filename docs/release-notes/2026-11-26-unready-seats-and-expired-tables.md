@@ -47,7 +47,7 @@ Builds the approved [ADR-2026-11-25-unready-seats-and-expired-tables](../adr/ADR
 
 ## After merging
 
-The maintainer upgrades `Bluff` on Sepolia (`pnpm --filter @bluff/contracts upgrade:sepolia --contract Bluff`) and commits the updated `deployments/sepolia.json` and `.openzeppelin/` manifest. Then, live:
+The maintainer upgrades `Bluff` on Sepolia (`pnpm --filter @busted/contracts upgrade:sepolia --contract Bluff`) and commits the updated `deployments/sepolia.json` and `.openzeppelin/` manifest. Then, live:
 
 - remove a guest, and see them refused on rejoin;
 - close an expired table from an account that isn't seated.

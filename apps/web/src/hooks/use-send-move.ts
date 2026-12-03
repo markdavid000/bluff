@@ -6,7 +6,7 @@ import {
   bluffInvitesAbi,
   chipFaucetAbi,
   chipTokenAbi,
-} from "@bluff/contracts";
+} from "@busted/contracts";
 import { usePrivy, useSendTransaction as usePrivySend } from "@privy-io/react-auth";
 import { type Abi, type Address, type TransactionReceipt, encodeFunctionData } from "viem";
 import { usePublicClient, useSendTransaction } from "wagmi";

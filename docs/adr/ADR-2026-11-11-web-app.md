@@ -12,7 +12,7 @@ The contracts are live on Sepolia and a free and a paid game have been played ag
 
 1. **Reading the chain.** The public RPC answered reads and gas estimates from an older block twice in three runs, and rate-limits shared traffic. A player's screen built on it would flicker back to an old turn, or refuse a valid move.
 2. **Moves nobody presses.** Six contract actions keep a table moving: `confirmSeats`, `settleReveal`, `claimTimeout`, `cancelVerification`, `cancelStuckReveal` and `cancelTable`. The game flow ADR says the apps send them automatically. If every app sends them at once, all but one revert, and each revert costs sponsored gas and shows an error.
-3. **Contract types in the app.** ABIs and addresses must come from `@bluff/contracts` with full types, and that package exports nothing yet.
+3. **Contract types in the app.** ABIs and addresses must come from `@busted/contracts` with full types, and that package exports nothing yet.
 4. **Names.** The game flow ADR gives each new player a generated nickname. Nicknames are not unique onchain, so two "Brave Otter"s can share a table.
 5. **Measured timings.** Moves take 4 to 16 seconds, pay-and-join 11 to 23, the first encryption 14 to 17 (spike). The screens must make these waits feel intentional.
 6. **Hosting.** Vercel is paused until about 2026-11-28; work must not wait for it.
@@ -46,7 +46,7 @@ The contracts are live on Sepolia and a free and a paid game have been played ag
 - **Routes.** `/` and `/how-to-play` are server-rendered and load no game code. The `(game)` route group holds `/play` (the lobby), `/welcome` (first-time nickname and chips), `/table/[id]` (waiting room, game, results and watching) and `/fairness`. Only `(game)` loads the providers: Privy, wagmi, TanStack Query and Zama.
 - **Reading the chain.** Reads go to a keyed Sepolia provider set in `NEXT_PUBLIC_SEPOLIA_RPC_URL`, restricted to Bluff's domains, through viem's `fallback` transport, with the public RPC as the second provider. Every read of table state is pinned to the newest block the app has seen: from a receipt, an event or the block watcher. A newer answer never gets replaced by an older one, and a move is only sent once the provider has reached that block. Writes go through Privy's sponsored wallet, which uses its own infrastructure.
 - **Moves nobody presses.** A `useTableKeeper` hook in the `table` feature watches the table and sends due actions on a stagger. Who goes first depends on the action: for `settleReveal` it's the caller, for `claimTimeout` the next player in turn order, for the payment check and cancellations the host. Every other seated player follows 8 seconds later per position in seat order, and only if the action is still due on a fresh read. Keeper moves show no toast unless they fail twice. Watchers never send them.
-- **Contract types.** `pnpm compile` also writes `packages/contracts/exports/abis.ts`, which holds the ABIs `as const` and is git-ignored like `types/`. The package exports it, with `deployments/sepolia.json`, as `@bluff/contracts`. CI's build job runs `pnpm compile` before `pnpm build`.
+- **Contract types.** `pnpm compile` also writes `packages/contracts/exports/abis.ts`, which holds the ABIs `as const` and is git-ignored like `types/`. The package exports it, with `deployments/sepolia.json`, as `@busted/contracts`. CI's build job runs `pnpm compile` before `pnpm build`.
 - **Names.** Players are shown as nickname plus tag: "Brave Otter #4E31". A player who has no nickname is "Player #4E31". On `/welcome`, the nickname field is pre-filled with a suggestion from a fixed list of 40 adjectives and 40 animals, with a **Suggest another** button. The player can type their own, and it's checked against the contract's rules (3 to 20 characters: letters, digits, single spaces, `_` and `-`) before sending.
 - **Hidden values.** A player signs one decryption permit covering `Bluff` and the chip token. It lasts the SDK's default of 30 days and is stored in the browser. Embedded wallets sign it without a screen, on their first visit to `/play`. Own-wallet players tap **Show my chips** first, with a line saying the signature is free and sends nothing. Dice and balances are decrypted with the Zama React SDK, retrying for up to 30 seconds, and are kept only in memory. Amended 2026-11-12 (PR 2b):
   - **Only the signed-in wallet signs or sends.** `WagmiProvider` gets `setActiveWalletForWagmi`, which picks the wallet matching `user.wallet`. Without it, `@privy-io/wagmi` reconnects to the most recently used connector, so a Google player with MetaMask installed was asked by MetaMask to sign their permit. `usePermit` also refuses to sign while wagmi's connected address differs from `user.wallet`, and own-wallet sends name the player's account.
@@ -95,7 +95,7 @@ The contracts are live on Sepolia and a free and a paid game have been played ag
   - `sonner`.
   - `@tanstack/eslint-plugin-query`, as a dev dependency.
   - shadcn primitives, added as used.
-- `@bluff/web` gains a workspace dependency on `@bluff/contracts`. CI's build job compiles the contracts first.
+- `@busted/web` gains a workspace dependency on `@busted/contracts`. CI's build job compiles the contracts first.
 - Removed: the "fewer than 10 chips" rule in `how-to-play.md`.
 
 ## Verification

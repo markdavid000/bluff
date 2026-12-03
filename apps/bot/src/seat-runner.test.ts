@@ -1,5 +1,5 @@
-import type { Table } from "@bluff/game";
-import { NO_DICE, NO_GAME } from "@bluff/game/testing";
+import type { Table } from "@busted/game";
+import { NO_DICE, NO_GAME } from "@busted/game/testing";
 import { describe, expect, it } from "vitest";
 import { createLog } from "./log";
 import { type BluffCall, type SeatChain, createSeatRunner } from "./seat-runner";

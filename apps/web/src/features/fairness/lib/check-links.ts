@@ -1,4 +1,4 @@
-import { sepoliaDeployment } from "@bluff/contracts";
+import { sepoliaDeployment } from "@busted/contracts";
 import { siteConfig } from "@/config/site";
 import { fairnessCopy } from "../copy";
 

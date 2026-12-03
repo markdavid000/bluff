@@ -1,4 +1,4 @@
-import type { Table } from "@bluff/game";
+import type { Table } from "@busted/game";
 
 export const MIN_TIME_LEFT_MS = 60_000;
 const QUICK_GAME_SEATS = 2;

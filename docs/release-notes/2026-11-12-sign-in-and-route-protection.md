@@ -11,7 +11,7 @@ Players sign in with Google, email or their own wallet, and see their name and t
 
 ## Changes
 
-- `@bluff/contracts` now exports typed ABIs and the Sepolia addresses. `pnpm compile` writes `exports/abis.ts`, which is git-ignored like the other generated code, and CI's build job compiles the contracts first.
+- `@busted/contracts` now exports typed ABIs and the Sepolia addresses. `pnpm compile` writes `exports/abis.ts`, which is git-ignored like the other generated code, and CI's build job compiles the contracts first.
 - **Route protection** ([ADR-2026-11-12-route-protection](../adr/ADR-2026-11-12-route-protection.md)):
   - `src/proxy.ts` guards `/play`, `/welcome`, `/profile` and `/table/*`. A missing or forged session goes to `/sign-in?next=…`, and an expired one to `/refresh?next=…`. Privy's OAuth return is never interrupted.
   - `POST /api/session` verifies Privy's ES256 access token against Privy's published key set (`jose`, which follows key rotation), then sets `bluff-session`: an HS256 JWT signed with `SESSION_SECRET`, HttpOnly, Lax, 60 minutes. `DELETE` clears it.

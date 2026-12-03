@@ -53,7 +53,7 @@ pnpm compile          # compiles the contracts and generates their types
 pnpm dev --port 3002  # http://localhost:3002, the local address on every allowed list
 ```
 
-To check the production build locally, run `pnpm build` and then `pnpm --filter @bluff/web start`.
+To check the production build locally, run `pnpm build` and then `pnpm --filter @busted/web start`.
 
 To deploy contracts to Sepolia, set the deployer's variables once:
 
@@ -87,20 +87,20 @@ Run from the repository root.
 
 Package scripts, run with `pnpm --filter <package> <script>`:
 
-| Package            | Script                                                                       | What it does                                                                                                   |
-| ------------------ | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `@bluff/web`       | `smoke`                                                                      | Start the production build, require a 200 on every public route and a redirect to sign in on every guarded one |
-| `@bluff/web`       | `start`                                                                      | Serve the production build locally                                                                             |
-| `@bluff/contracts` | `coverage`                                                                   | Contract test coverage report                                                                                  |
-| `@bluff/contracts` | `coverage:check`                                                             | Fail if line coverage is under 95% or branch coverage under 90%                                                |
-| `@bluff/contracts` | `test:sepolia`                                                               | Play a free and a paid game on Sepolia and print each step's time                                              |
-| `@bluff/contracts` | `slither`                                                                    | Static analysis of every non-mock contract; fails on medium severity or higher                                 |
-| `@bluff/contracts` | `deploy:local`                                                               | Deploy all four proxies with mock chips to a local `hardhat node`                                              |
-| `@bluff/contracts` | `deploy:sepolia`                                                             | Deploy all four proxies to Sepolia against Zama's cUSDT, record and verify them                                |
-| `@bluff/contracts` | `deploy-invites:sepolia`                                                     | Deploy `BluffInvites` beside an already deployed `Bluff` and record it                                         |
-| `@bluff/contracts` | `link-invites:sepolia`                                                       | Point the recorded `Bluff` at the recorded `BluffInvites`                                                      |
-| `@bluff/contracts` | `upgrade:sepolia --contract <Bluff\|BluffCashier\|BluffInvites\|ChipFaucet>` | Validate the storage layout and upgrade one proxy in place                                                     |
-| `@bluff/contracts` | `validate-layout:sepolia`                                                    | Check the current source is a safe upgrade of every deployed proxy                                             |
+| Package             | Script                                                                       | What it does                                                                                                   |
+| ------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `@busted/web`       | `smoke`                                                                      | Start the production build, require a 200 on every public route and a redirect to sign in on every guarded one |
+| `@busted/web`       | `start`                                                                      | Serve the production build locally                                                                             |
+| `@busted/contracts` | `coverage`                                                                   | Contract test coverage report                                                                                  |
+| `@busted/contracts` | `coverage:check`                                                             | Fail if line coverage is under 95% or branch coverage under 90%                                                |
+| `@busted/contracts` | `test:sepolia`                                                               | Play a free and a paid game on Sepolia and print each step's time                                              |
+| `@busted/contracts` | `slither`                                                                    | Static analysis of every non-mock contract; fails on medium severity or higher                                 |
+| `@busted/contracts` | `deploy:local`                                                               | Deploy all four proxies with mock chips to a local `hardhat node`                                              |
+| `@busted/contracts` | `deploy:sepolia`                                                             | Deploy all four proxies to Sepolia against Zama's cUSDT, record and verify them                                |
+| `@busted/contracts` | `deploy-invites:sepolia`                                                     | Deploy `BluffInvites` beside an already deployed `Bluff` and record it                                         |
+| `@busted/contracts` | `link-invites:sepolia`                                                       | Point the recorded `Bluff` at the recorded `BluffInvites`                                                      |
+| `@busted/contracts` | `upgrade:sepolia --contract <Bluff\|BluffCashier\|BluffInvites\|ChipFaucet>` | Validate the storage layout and upgrade one proxy in place                                                     |
+| `@busted/contracts` | `validate-layout:sepolia`                                                    | Check the current source is a safe upgrade of every deployed proxy                                             |
 
 ## Where code goes
 
@@ -273,7 +273,7 @@ Bluff is for everyone, not only people who know crypto. Every word a player read
 Before `staging` or `main` serves players, go through [the deploy checklist](docs/deploy-checklist.md): environment variables, allowed origins, Google sign-in, the computer service and the checks to do by hand.
 
 - **Web app:** Vercel deploys from GitHub. A merge to `main` deploys production; `staging` deploys to the staging URL; every pull request gets its own preview link. The Vercel project uses `apps/web` as its root directory and needs no secrets to build.
-- **Contracts:** `Bluff`, `BluffCashier`, `BluffInvites` and `ChipFaucet` are UUPS proxies; the deploy task links the cashier and the invites contract to `Bluff`. Every live task refuses to run without your own `MNEMONIC` (`npx hardhat vars set MNEMONIC`) and refuses the public test key. The repository owner deploys them once with `pnpm --filter @bluff/contracts deploy:sepolia`, which writes `packages/contracts/deployments/sepolia.json` and verifies the implementations on Etherscan. Later changes are upgrades, never redeploys: bump `version()`, then run `pnpm --filter @bluff/contracts upgrade:sepolia --contract <name>`, which refuses an unsafe storage layout. Commit `deployments/sepolia.json` and the `.openzeppelin/` manifest with every deploy or upgrade; the manifest is what the next upgrade is checked against.
+- **Contracts:** `Bluff`, `BluffCashier`, `BluffInvites` and `ChipFaucet` are UUPS proxies; the deploy task links the cashier and the invites contract to `Bluff`. Every live task refuses to run without your own `MNEMONIC` (`npx hardhat vars set MNEMONIC`) and refuses the public test key. The repository owner deploys them once with `pnpm --filter @busted/contracts deploy:sepolia`, which writes `packages/contracts/deployments/sepolia.json` and verifies the implementations on Etherscan. Later changes are upgrades, never redeploys: bump `version()`, then run `pnpm --filter @busted/contracts upgrade:sepolia --contract <name>`, which refuses an unsafe storage layout. Commit `deployments/sepolia.json` and the `.openzeppelin/` manifest with every deploy or upgrade; the manifest is what the next upgrade is checked against.
 
 - **Computer player:** one Fly.io machine, deployed by hand from a clean checkout of the branch being served (`dev` while testing, `main` once promoted). Run from the repository root:
 

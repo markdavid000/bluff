@@ -1,4 +1,4 @@
-import { type BidFace, countMatching, type Face } from "@bluff/game";
+import { type BidFace, countMatching, type Face } from "@busted/game";
 
 export interface RevealedSeat {
   faces: Face[];

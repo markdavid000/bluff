@@ -1,6 +1,6 @@
 "use client";
 
-import type { Bid, Face } from "@bluff/game";
+import type { Bid, Face } from "@busted/game";
 import { cn } from "cn";
 import { AnimatePresence, motion } from "motion/react";
 import { useCalmMotion } from "@/hooks/use-calm-motion";

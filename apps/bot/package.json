@@ -1,5 +1,5 @@
 {
-  "name": "@bluff/bot",
+  "name": "@busted/bot",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,8 +14,8 @@
     "smoke": "./scripts/smoke.sh"
   },
   "dependencies": {
-    "@bluff/contracts": "workspace:*",
-    "@bluff/game": "workspace:*",
+    "@busted/contracts": "workspace:*",
+    "@busted/game": "workspace:*",
     "@zama-fhe/sdk": "3.7.2",
     "viem": "2.57.17"
   },

@@ -1,4 +1,4 @@
-import type { TableStatus } from "@bluff/game";
+import type { TableStatus } from "@busted/game";
 
 export interface NewTable {
   id: bigint;

@@ -52,7 +52,7 @@ Bluff needs at least two players. A judge or a new player who opens the game alo
   - The Sepolia relayer is `https://relayer.testnet.zama.org`.
   - Not yet run end to end in Node, so it's the first step of the plan.
 - **Names:** `ChipFaucet.setNickname` and `setAvatar` need no prior claim. The 24 names in section 3 are free on Sepolia today, and pass the nickname rules (3 to 20 characters, `[A-Za-z0-9 _-]`).
-- **`@bluff/contracts` isn't loadable by plain Node.** It's TypeScript source importing JSON without an import attribute (Node raises `ERR_IMPORT_ATTRIBUTE_MISSING`). It works today only through the web app's bundler.
+- **`@busted/contracts` isn't loadable by plain Node.** It's TypeScript source importing JSON without an import attribute (Node raises `ERR_IMPORT_ATTRIBUTE_MISSING`). It works today only through the web app's bundler.
 - **Hosting** (official pages, read 2026-11-18):
 
   | Host        | What it costs                                                           | Sleep and wake                                                                                                          | Problem                             |
@@ -111,13 +111,13 @@ Bluff needs at least two players. A judge or a new player who opens the game alo
 ### 1. Shape
 
 ```
-packages/game  (@bluff/game)   pure rules shared by web and bot
-apps/bot       (@bluff/bot)    Node 24 service: seat requests, play, keeper
+packages/game  (@busted/game)   pure rules shared by web and bot
+apps/bot       (@busted/bot)    Node 24 service: seat requests, play, keeper
 apps/web                       "Play the computer" in the lobby; "Play now" renamed "Quick play"; Computer badge
 packages/contracts             unchanged
 ```
 
-### 2. `@bluff/game`, one copy of the rules
+### 2. `@busted/game`, one copy of the rules
 
 - **Moves out of `apps/web`, unchanged in behaviour,** with their tests:
   - `bid-rules.ts`;
@@ -125,8 +125,8 @@ packages/contracts             unchanged
   - `table-view.ts` (`toTable` and its types);
   - `keeper-duty.ts`.
 - **`Face` (1 to 6)** moves with the rules, into `face.ts`, so the package doesn't depend on the 3D dice code. `dice-physics.ts` imports it from there. It keeps its name: `DieFace` was planned, but the app already has a `DieFace` component (`components/shared/die.tsx`), and one file uses both.
-- **No copies.** The web app imports these from `@bluff/game`, and the old files are deleted (Directive 6).
-- **Pure TypeScript** with Vitest. Its only dependency is `@bluff/contracts`, for ABI-derived types.
+- **No copies.** The web app imports these from `@busted/game`, and the old files are deleted (Directive 6).
+- **Pure TypeScript** with Vitest. Its only dependency is `@busted/contracts`, for ABI-derived types.
 
 ### 3. A pool of computer players that grows on demand
 
@@ -195,7 +195,7 @@ If decryption keeps failing, it retries until 15 s before the deadline, then **l
 
 ### 7. Strategy (pure, in `apps/bot/src/strategy.ts`)
 
-The chance that a bid is true is `bidChance(bid, ownFaces, hiddenDice)` from `@bluff/game`, where `hiddenDice = diceInPlay − ownDice`. Each hidden die matches with probability 1/3, since it shows the bid face or a wild one.
+The chance that a bid is true is `bidChance(bid, ownFaces, hiddenDice)` from `@busted/game`, where `hiddenDice = diceInPlay − ownDice`. Each hidden die matches with probability 1/3, since it shows the bid face or a wild one.
 
 - **Opening bid:** the bid with the most dice whose chance is at least 0.5, with a higher face breaking ties. If none qualifies, one of its best face.
 - **Facing a bid:**
@@ -235,7 +235,7 @@ Every seated computer runs the same duties as a seated browser: `settleReveal`, 
 
 ### 11. Building and running
 
-- **Build:** the bot is bundled with `esbuild` into `dist/main.js`, so `@bluff/contracts`' TypeScript and JSON are compiled in. No change to `@bluff/contracts`; only `esbuild`, pinned, is added.
+- **Build:** the bot is bundled with `esbuild` into `dist/main.js`, so `@busted/contracts`' TypeScript and JSON are compiled in. No change to `@busted/contracts`; only `esbuild`, pinned, is added.
 - **Package scripts:** `lint`, `typecheck` and `test` in `apps/bot` join `pnpm -r`, so `pnpm preflight` and CI cover it, along with knip.
 - **Environment, in Railway only:**
   - `BOT_MNEMONIC`: secret, made and stored by the maintainer, never in chat or the repository;
@@ -277,7 +277,7 @@ Every seated computer runs the same duties as a seated browser: `settleReveal`, 
                           its turn ─► diceOf(own) ─► decryptValues (own permit, relayer)
                                           │                          values 0..5 → faces 1..6
                                           ▼
-                    strategy(bidChance from @bluff/game) ─► placeBid / callBluff
+                    strategy(bidChance from @busted/game) ─► placeBid / callBluff
                                           │
                   keeperDuty (shared) ─► settleReveal (decryptPublicValues proof) / claimTimeout
                                           │
@@ -289,12 +289,12 @@ Every seated computer runs the same duties as a seated browser: `settleReveal`, 
 - **Better:**
   - anyone can play at once, alone, with real hidden dice and a verified reveal;
   - the computer is visibly bound by the same encryption as everyone;
-  - the rules live once, in `@bluff/game`, for both the web app and the computer.
+  - the rules live once, in `@busted/game`, for both the web app and the computer.
 - **Costs:**
   - a third deployable to run and watch: Railway's trial, then $5 a month;
   - one bank wallet to top up with test ETH, which funds up to 20 players automatically;
   - a cold start of a few seconds after idle time.
-- **Removed from `apps/web`:** `bid-rules.ts`, `bid-odds.ts`, `table-view.ts` and `keeper-duty.ts` (moved, not copied), plus the `Face` type in `dice-physics.ts` (now in `@bluff/game`).
+- **Removed from `apps/web`:** `bid-rules.ts`, `bid-odds.ts`, `table-view.ts` and `keeper-duty.ts` (moved, not copied), plus the `Face` type in `dice-physics.ts` (now in `@busted/game`).
 - **Packages:**
   - `apps/bot` adds `esbuild` (bundling), pinned.
   - It reuses packages already in the repository at the same pinned versions: `viem`, `@zama-fhe/sdk` and `vitest`.
@@ -311,7 +311,7 @@ Every seated computer runs the same duties as a seated browser: `settleReveal`, 
 
    If any step fails, work stops and this ADR is revisited.
 
-2. **`@bluff/game`:** the moved tests pass unchanged, and the web app's whole suite passes against the package.
+2. **`@busted/game`:** the moved tests pass unchanged, and the web app's whole suite passes against the package.
 3. **Strategy tests:**
    - odds against hand-computed cases;
    - never an illegal bid;
