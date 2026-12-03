@@ -41,7 +41,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.5",
-    "@tanstack/eslint-plugin-query": "5.107.1",
+    "@tanstack/eslint-plugin-query": "5.108.4",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
