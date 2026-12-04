@@ -5,9 +5,9 @@ base: dev
 scenario-impact: none
 ---
 
-# The look, feel and sound of Bluff, as a sample page
+# The look, feel and sound of Busted, as a sample page
 
-A `/design` page shows Bluff's look, for the owner to approve before the real screens are built:
+A `/design` page shows Busted's look, for the owner to approve before the real screens are built:
 
 - the day and night palette, and easy-to-read type;
 - raised buttons with 3D icons and their own sounds;

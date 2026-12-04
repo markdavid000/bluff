@@ -1,6 +1,6 @@
 "use client";
 
-import { bluffAbi, chipFaucetAbi } from "@bluff/contracts";
+import { bluffAbi, chipFaucetAbi } from "@busted/contracts";
 import { getAddress } from "viem";
 import { usePublicClient, useWatchContractEvent } from "wagmi";
 import { contracts, gameChain } from "@/config/chain";

@@ -4,7 +4,7 @@
 
 ## What is being decided
 
-How Bluff looks, moves and sounds. The goal: when someone in Lagos, Kano or Enugu opens it, it should feel like sitting down at a game they already know, like Ludo on a wooden board, not like a computer program.
+How Busted looks, moves and sounds. The goal: when someone in Lagos, Kano or Enugu opens it, it should feel like sitting down at a game they already know, like Ludo on a wooden board, not like a computer program.
 
 ## What you'll see
 
@@ -46,7 +46,7 @@ Many players will be on everyday Android phones and paying for data. So:
 
 ## Where the art and sound come from
 
-Nearly everything comes from free, proven collections: fonts by Nigerian designers, free game sounds, free wood textures, a free 3D icon set and a free set of hand-drawn faces. It all costs nothing. The few things nobody offers for free (adire-style patterns, gele and fila headwear) are drawn for Bluff. Everything is credited. Nothing is copied from another game. The project owner hears and approves every sound before it goes in.
+Nearly everything comes from free, proven collections: fonts by Nigerian designers, free game sounds, free wood textures, a free 3D icon set and a free set of hand-drawn faces. It all costs nothing. The few things nobody offers for free (adire-style patterns, gele and fila headwear) are drawn for Busted. Everything is credited. Nothing is copied from another game. The project owner hears and approves every sound before it goes in.
 
 ## What it costs
 

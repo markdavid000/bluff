@@ -1,5 +1,5 @@
-import { bluffAbi, chipFaucetAbi, sepoliaDeployment } from "@bluff/contracts";
-import { type Table, toTable } from "@bluff/game";
+import { bluffAbi, chipFaucetAbi, sepoliaDeployment } from "@busted/contracts";
+import { type Table, toTable } from "@busted/game";
 import { ZamaSDK } from "@zama-fhe/sdk";
 import { node, sepolia as sepoliaFhe } from "@zama-fhe/sdk/node";
 import { createConfig } from "@zama-fhe/sdk/viem";

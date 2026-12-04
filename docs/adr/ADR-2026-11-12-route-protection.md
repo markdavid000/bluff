@@ -13,7 +13,7 @@ The owner asked for strict route protection: a game page must not open, even bri
 What the platform gives us:
 
 - **Next.js 16** runs `proxy.ts` (formerly middleware) on the Node runtime before every matched request. Next's authentication guide recommends it for redirects based on a session cookie, with real checks kept close to the data as well.
-- **Privy**, by default, keeps the access token in the browser's local storage, so a page request carries nothing the server can check. Privy can set HttpOnly cookies itself, but only on a verified custom domain it has reviewed, never on `*.vercel.app`, and only with the production app ID. Bluff has no custom domain, and buying one has a cost.
+- **Privy**, by default, keeps the access token in the browser's local storage, so a page request carries nothing the server can check. Privy can set HttpOnly cookies itself, but only on a verified custom domain it has reviewed, never on `*.vercel.app`, and only with the production app ID. Busted has no custom domain, and buying one has a cost.
 - **Privy access tokens** are ES256 JWTs, issuer `privy.io`, audience the app ID, valid for about an hour. Anyone can verify them with the app's public verification key from the Privy dashboard; no secret is needed.
 - **The chain is the real guard of the game.** Every move is checked by the contracts against the sender's address, so route protection keeps people out of screens, while the contracts keep them out of the game.
 
@@ -21,9 +21,9 @@ What the platform gives us:
 
 - **Browser-only gate.** A component redirects after Privy loads. It's simple, but the page flashes before redirecting, and it isn't strict.
 - **Privy's HttpOnly cookies, checked in `proxy.ts`.** This is Privy's documented pattern. It needs a verified custom domain, and the app ID would then fail on localhost and preview deployments.
-- **Bluff's own session cookie.**
+- **Busted's own session cookie.**
   - After sign-in, the browser sends Privy's access token once to `POST /api/session`.
-  - The route verifies it with Privy's public key and sets a short-lived, signed, HttpOnly `bluff-session` cookie.
+  - The route verifies it with Privy's public key and sets a short-lived, signed, HttpOnly `busted-session` cookie.
   - `proxy.ts` verifies that cookie on every protected request.
   - It works on localhost, previews and `*.vercel.app` alike, with no custom domain.
 
@@ -34,9 +34,9 @@ What the platform gives us:
 - **Sessions:**
   1. When Privy reports a signed-in user, the client sends its access token in the `Authorization` header to `POST /api/session`.
   2. The route handler verifies the token with `jose`: ES256, issuer `privy.io`, audience `NEXT_PUBLIC_PRIVY_APP_ID`, against Privy's published key set for the app (`https://auth.privy.io/api/v1/apps/<app id>/jwks.json`). `jose` caches the set and follows Privy's key rotation; Privy published two active keys when this was built.
-  3. It then sets `bluff-session`: a JWT signed with `SESSION_SECRET` (HS256) holding the Privy user id. The cookie is `HttpOnly`, `Secure` outside localhost, `SameSite=Lax`, `Path=/`, and lasts 60 minutes.
+  3. It then sets `busted-session`: a JWT signed with `SESSION_SECRET` (HS256) holding the Privy user id. The cookie is `HttpOnly`, `Secure` outside localhost, `SameSite=Lax`, `Path=/`, and lasts 60 minutes.
   4. The client renews it every 45 minutes while the app is open. `DELETE /api/session` clears it on sign-out.
-- **`proxy.ts`:** for a protected path, it verifies `bluff-session`.
+- **`proxy.ts`:** for a protected path, it verifies `busted-session`.
   - **No cookie, or an invalid one:** redirect to `/sign-in?next=<path>`.
   - **Expired:** redirect to `/refresh?next=<path>`. That page asks Privy for a fresh token, renews the session and returns. If Privy has no session either, it sends the player to `/sign-in`.
   - **Exclusions:** paths with Privy's OAuth parameters (`privy_oauth_code`, `privy_oauth_state`, `privy_oauth_provider`), so Google sign-in is never interrupted, plus `/refresh` itself.
@@ -48,7 +48,7 @@ What the platform gives us:
   - Every game action is still checked by the contracts.
 - **Secrets:**
   - `SESSION_SECRET` is at least 32 random bytes, kept only in `.env.local` and Vercel's server environment, and never prefixed with `NEXT_PUBLIC_`.
-- **The `bluff-session` cookie is not the wallet.** It never authorises a transaction. Transactions are signed by the player's own wallet.
+- **The `busted-session` cookie is not the wallet.** It never authorises a transaction. Transactions are signed by the player's own wallet.
 
 ## Diagram
 
@@ -56,9 +56,9 @@ What the platform gives us:
  browser                                     server (Next.js)
  ───────                                     ────────────────
  Privy sign-in ─► access token (1 h) ──POST /api/session──► verify ES256 (Privy public key)
-                                                             └─► Set-Cookie: bluff-session
+                                                             └─► Set-Cookie: busted-session
                                                                   (HS256, HttpOnly, 60 min)
- GET /play ─────────────────────────────────► proxy.ts: verify bluff-session
+ GET /play ─────────────────────────────────► proxy.ts: verify busted-session
                                                   ├─ valid    ─► render /play
                                                   ├─ expired  ─► /refresh?next=/play ─► Privy token ─► POST /api/session ─► back
                                                   └─ missing  ─► /sign-in?next=/play

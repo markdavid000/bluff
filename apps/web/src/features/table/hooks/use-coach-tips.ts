@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent } from "react";
-import type { BidRisk, Bid } from "@bluff/game";
+import type { BidRisk, Bid } from "@busted/game";
 import { notify } from "@/lib/notify";
 import { tableCopy } from "../copy";
 

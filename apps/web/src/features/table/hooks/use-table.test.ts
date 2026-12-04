@@ -1,4 +1,4 @@
-import { bluffAbi } from "@bluff/contracts";
+import { bluffAbi } from "@busted/contracts";
 import { act, renderHook } from "@testing-library/react";
 import {
   ContractFunctionExecutionError,

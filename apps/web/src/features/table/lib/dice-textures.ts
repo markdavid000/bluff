@@ -1,5 +1,5 @@
 import { CanvasTexture, SRGBColorSpace } from "three";
-import type { Face } from "@bluff/game";
+import type { Face } from "@busted/game";
 
 const SIZE = 256;
 

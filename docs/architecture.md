@@ -4,10 +4,10 @@ This is the shape of the codebase and the rules that keep it that way. ESLint en
 
 ## The repository
 
-Bluff is one pnpm workspace with four packages. They live together so a change to the game rules lands in the contract, its tests and the screens that show it in one pull request.
+Busted is one pnpm workspace with four packages. They live together so a change to the game rules lands in the contract, its tests and the screens that show it in one pull request.
 
 ```
-bluff/
+busted/
 ├── apps/
 │   ├── web/                Next.js app players use
 │   └── bot/                the computer player service
@@ -19,12 +19,12 @@ bluff/
 └── .github/                CI, Dependabot, issue and pull request templates
 ```
 
-| Package              | Name               | Holds                                                                                                                                                                                                                                       |
-| -------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/web`           | `@bluff/web`       | The game players see. Reads and writes the contracts through feature hooks.                                                                                                                                                                 |
-| `apps/bot`           | `@bluff/bot`       | The computer player: a Node 24 service with `POST /seat` and `GET /health` that seats computer players at free tables and plays them, decrypting only their own dice. See [the computer player ADR](adr/ADR-2026-11-18-computer-player.md). |
-| `packages/contracts` | `@bluff/contracts` | The game contracts, their tests, deploy scripts and Hardhat tasks.                                                                                                                                                                          |
-| `packages/game`      | `@bluff/game`      | The game's pure rules, shared by the web app and the computer player: bid rules and odds, the die `Face` type, the table mapper (`toTable`) and the keeper's duties. Test helpers are under `@bluff/game/testing`.                          |
+| Package              | Name                | Holds                                                                                                                                                                                                                                       |
+| -------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web`           | `@busted/web`       | The game players see. Reads and writes the contracts through feature hooks.                                                                                                                                                                 |
+| `apps/bot`           | `@busted/bot`       | The computer player: a Node 24 service with `POST /seat` and `GET /health` that seats computer players at free tables and plays them, decrypting only their own dice. See [the computer player ADR](adr/ADR-2026-11-18-computer-player.md). |
+| `packages/contracts` | `@busted/contracts` | The game contracts, their tests, deploy scripts and Hardhat tasks.                                                                                                                                                                          |
+| `packages/game`      | `@busted/game`      | The game's pure rules, shared by the web app and the computer player: bid rules and odds, the die `Face` type, the table mapper (`toTable`) and the keeper's duties. Test helpers are under `@busted/game/testing`.                         |
 
 The web app depends on the contracts package for contract ABIs and deployed addresses, and on the game package for the rules. The game package depends only on the contracts package, for ABI-derived types. The contracts package depends on nothing in the web app.
 
@@ -115,7 +115,7 @@ Two rules on top:
 Both are reusable, and the difference is what they know.
 
 - `components/ui/` is the design system: `Button`, `Dialog`, `Card`, `Skeleton`. A primitive would work unchanged in any app.
-- `components/shared/` is built from primitives and knows about Bluff's conventions, but not about any one feature: `EmptyState`, `ErrorState`, `ChipAmount`, `ActionButton`, `PlayerName`, `Countdown`. It may use shared hooks such as the action status hook.
+- `components/shared/` is built from primitives and knows about Busted's conventions, but not about any one feature: `EmptyState`, `ErrorState`, `ChipAmount`, `ActionButton`, `PlayerName`, `Countdown`. It may use shared hooks such as the action status hook.
 
 When a component inside a feature is needed by a second feature, it moves to `components/shared/` in the same change. It never gets imported across features.
 
@@ -148,7 +148,7 @@ The planned features:
 | `chips`    | Chip balance, getting practice chips, cashing out                                                  |
 | `fairness` | The public `/fairness` page: why the game is fair, with the technical detail and links to check it |
 | `rules`    | The public `/how-to-play` page, mirroring `docs/how-to-play.md`                                    |
-| `privacy`  | The public `/privacy` page: what Bluff knows about a player, in plain language                     |
+| `privacy`  | The public `/privacy` page: what Busted knows about a player, in plain language                    |
 
 A feature folder is created by the change that first needs it.
 
@@ -175,7 +175,7 @@ When two features keep needing each other, they are one feature. Merge them; do 
 
 - Components are Server Components by default. Add `"use client"` only to the smallest component that needs state, effects, event handlers or browser APIs.
 - The wallet, wagmi, TanStack Query and Zama SDK providers live in one `"use client"` file, `app/providers.tsx`, used by the layouts of the `(auth)` group (sign-in, refresh) and the `(game)` group (lobby, tables, profile), not by the root layout. Pages that do not play do not load them: the landing page, and the `(learn)` group (`/how-to-play`, `/fairness`, `/privacy`), which has its own light layout with the street backdrop, the name and the screen controls.
-- **Route protection** ([ADR-2026-11-12-route-protection](adr/ADR-2026-11-12-route-protection.md)): `src/proxy.ts` runs on the server before every `(game)` page. It checks the `bluff-session` cookie, and sends anyone without one to `/sign-in` (or `/refresh` when it has expired). `POST /api/session` sets that cookie only after verifying Privy's access token against Privy's published keys. `proxy.ts` is its own lint element: it may import only `lib` and `config`. A test fails if a `(game)` page is ever left outside the proxy's matcher.
+- **Route protection** ([ADR-2026-11-12-route-protection](adr/ADR-2026-11-12-route-protection.md)): `src/proxy.ts` runs on the server before every `(game)` page. It checks the `busted-session` cookie, and sends anyone without one to `/sign-in` (or `/refresh` when it has expired). `POST /api/session` sets that cookie only after verifying Privy's access token against Privy's published keys. `proxy.ts` is its own lint element: it may import only `lib` and `config`. A test fails if a `(game)` page is ever left outside the proxy's matcher.
 - The Zama SDK runs only in the browser (it uses WASM and IndexedDB). Nothing that imports it is evaluated on the server.
 - Secrets never reach the client. A value that would need a `NEXT_PUBLIC_` prefix to work is not a secret by definition; anything else goes behind a route handler.
 
@@ -216,7 +216,7 @@ Game data does not use server caching: it is read in the browser and cached by T
 ## Deployment
 
 - **Web app:** [Vercel](https://vercel.com), Hobby plan, with `apps/web` as the project root. `main` deploys production, `staging` deploys to the staging URL, and every pull request gets a preview link. `siteConfig.url` reads Vercel's production host at build time.
-- **Contracts:** UUPS proxies on Sepolia, deployed with `pnpm --filter @bluff/contracts deploy:sepolia` and upgraded in place with `upgrade:sepolia`. Addresses live in `packages/contracts/deployments/sepolia.json`, which the web app reads; the proxy addresses never change.
+- **Contracts:** UUPS proxies on Sepolia, deployed with `pnpm --filter @busted/contracts deploy:sepolia` and upgraded in place with `upgrade:sepolia`. Addresses live in `packages/contracts/deployments/sepolia.json`, which the web app reads; the proxy addresses never change.
 - **Computer player (`apps/bot`):** one always-on [Fly.io](https://fly.io) machine ([ADR-2026-11-25-computer-on-fly](adr/ADR-2026-11-25-computer-on-fly.md), amending [ADR-2026-11-18-computer-player](adr/ADR-2026-11-18-computer-player.md)).
   - **Build:** `apps/bot/Dockerfile`, built from the repository root.
     - It compiles the contracts' ABIs and bundles the service.

@@ -1,4 +1,4 @@
-import { bluffAbi, bluffCashierAbi, bluffInvitesAbi, chipFaucetAbi } from "@bluff/contracts";
+import { bluffAbi, bluffCashierAbi, bluffInvitesAbi, chipFaucetAbi } from "@busted/contracts";
 import { RelayerRequestFailedError, SigningRejectedError, isRetryable } from "@zama-fhe/sdk";
 import {
   BaseError,

@@ -1,6 +1,6 @@
 "use client";
 
-import { chipFaucetAbi } from "@bluff/contracts";
+import { chipFaucetAbi } from "@busted/contracts";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useReadContract } from "wagmi";
 import { contracts } from "@/config/chain";

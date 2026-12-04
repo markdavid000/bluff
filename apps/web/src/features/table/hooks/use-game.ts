@@ -1,6 +1,6 @@
 "use client";
 
-import { bluffAbi } from "@bluff/contracts";
+import { bluffAbi } from "@busted/contracts";
 import { usePrivy } from "@privy-io/react-auth";
 import { useQueryClient } from "@tanstack/react-query";
 import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";
@@ -14,7 +14,7 @@ import { usePlayerProfiles } from "@/hooks/use-player-profiles";
 import { useForgetMyTable } from "@/hooks/use-my-table-id";
 import { useSendMove } from "@/hooks/use-send-move";
 import { isComputerPlayer } from "@/lib/computer-players";
-import { bidChance, bidRisk, type Bid, isValidFace, quickPicks } from "@bluff/game";
+import { bidChance, bidRisk, type Bid, isValidFace, quickPicks } from "@busted/game";
 import { tableCopy } from "../copy";
 import type { GameEnding } from "../lib/game-end";
 import { gameLine } from "../lib/game-line";

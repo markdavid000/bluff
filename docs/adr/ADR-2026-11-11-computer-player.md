@@ -8,9 +8,9 @@
 
 ## Context
 
-Bluff needs at least two players. A player alone, or a judge trying the game, may find nobody to play with, and then never sees a game at all. The owner wants a computer opponent that plays well.
+Busted needs at least two players. A player alone, or a judge trying the game, may find nobody to play with, and then never sees a game at all. The owner wants a computer opponent that plays well.
 
-Bluff's dice are encrypted. A computer player that plays fairly must be a real seat at a real table, with dice it can only read the way any player does: by decrypting its own dice with a permit, through Zama's relayer. That makes it a good demonstration as well: the computer can't see anyone's dice either.
+Busted's dice are encrypted. A computer player that plays fairly must be a real seat at a real table, with dice it can only read the way any player does: by decrypting its own dice with a permit, through Zama's relayer. That makes it a good demonstration as well: the computer can't see anyone's dice either.
 
 ## Options considered
 
@@ -25,8 +25,8 @@ Bluff's dice are encrypted. A computer player that plays fairly must be a real s
 
 ## Decision
 
-- **A new package, `apps/bot`** (`@bluff/bot`): a Node 24 TypeScript service using viem, `@zama-fhe/sdk` in Node mode, and `@bluff/contracts` for the ABIs and addresses. It sits at the same level as `apps/web` and follows the same standards: no comments, tests, knip, and every gate in `pnpm preflight`.
-- **A shared package, `packages/game`** (`@bluff/game`): the bid rules and the table mapper, pure TypeScript with tests. It moves out of the web app in the bot's pull request, so the web app and the bot share one copy of the rules.
+- **A new package, `apps/bot`** (`@busted/bot`): a Node 24 TypeScript service using viem, `@zama-fhe/sdk` in Node mode, and `@busted/contracts` for the ABIs and addresses. It sits at the same level as `apps/web` and follows the same standards: no comments, tests, knip, and every gate in `pnpm preflight`.
+- **A shared package, `packages/game`** (`@busted/game`): the bid rules and the table mapper, pure TypeScript with tests. It moves out of the web app in the bot's pull request, so the web app and the bot share one copy of the rules.
 - **Hosted on Railway** with app sleeping. The trial starts when the bot is first deployed, around 2026-11-28, so the credit covers the demo and judging. The owner moves to Hobby if it is needed past 30 days.
 - **Its own wallet.** It comes from a mnemonic in Railway's environment variables, separate from the deployer, and holds only test ETH. It pays its own gas. Its address is published in `docs/contracts.md`.
 - **Free tables only.** The computer plays free tables, so it never takes or adds practice chips.

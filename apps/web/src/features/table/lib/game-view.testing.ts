@@ -1,7 +1,7 @@
 import { vi } from "vitest";
 import type { useGame } from "../hooks/use-game";
-import { NO_GAME } from "@bluff/game/testing";
-import type { Table } from "@bluff/game";
+import { NO_GAME } from "@busted/game/testing";
+import type { Table } from "@busted/game";
 
 export type GameView = NonNullable<ReturnType<typeof useGame>["view"]>;
 

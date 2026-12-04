@@ -1,6 +1,6 @@
 export const rulesCopy = {
   title: "How to play",
-  intro: "Bluff is a dice game of nerve for 2 to 4 players. A game takes about 10 minutes.",
+  intro: "Busted is a dice game of nerve for 2 to 4 players. A game takes about 10 minutes.",
   ideaTitle: "The idea",
   idea: "Everyone rolls dice that only they can see. Players take turns guessing how many dice on the whole table show a certain number, and each guess must be bigger than the last. If you think someone is lying, call their bluff. Lose a guess, lose a die. The last player with dice wins.",
   startTitle: "Getting started",

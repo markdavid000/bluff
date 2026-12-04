@@ -8,7 +8,7 @@
 
 ## Context
 
-Bluff is Liar's Dice. The rules must be fun, quick enough to finish a game in a few minutes on a 12-second-block network, cheap enough in FHE operations to stay under the per-transaction HCU limit, and enforceable entirely by the contract. Judges ask whether the game would break if its state were public, whether randomness is onchain and verifiable, and whether a full round can be played end to end on Sepolia.
+Busted is Liar's Dice. The rules must be fun, quick enough to finish a game in a few minutes on a 12-second-block network, cheap enough in FHE operations to stay under the per-transaction HCU limit, and enforceable entirely by the contract. Judges ask whether the game would break if its state were public, whether randomness is onchain and verifiable, and whether a full round can be played end to end on Sepolia.
 
 ## Options considered
 

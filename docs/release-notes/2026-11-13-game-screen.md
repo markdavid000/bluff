@@ -5,7 +5,7 @@ base: dev
 scenario-impact: needs_automation
 ---
 
-# Play a full game of Bluff on the board
+# Play a full game of Busted on the board
 
 A started table now opens the game itself:
 
@@ -35,7 +35,7 @@ The screen follows the maintainer's playtest and three reference recordings: eve
   - **Buttons:** **Raise** and **Call bluff on Ada** sit side by side. At the top bid, only the call remains.
 - **The reveal:**
   - **On the board:** cups lift, each player's dice lie face up on their side, and the counting ones glow.
-  - **The card (`RevealCard`):** a stamp ("Bluff caught!" or "The bid holds"), the count and who loses a die, then each player's dice with their match count and Bid or Called tags.
+  - **The card (`RevealCard`):** a stamp ("Busted!" or "The bid holds"), the count and who loses a die, then each player's dice with their match count and Bid or Called tags.
   - **Closing it:** **Continue**, or it closes by itself after 6 seconds.
 - **The results (`ResultsCard`):**
   - the winner, or everyone sharing a win;

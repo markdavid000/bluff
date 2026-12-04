@@ -1,5 +1,5 @@
 import { tableCopy } from "../copy";
-import { type Table, notReady } from "@bluff/game";
+import { type Table, notReady } from "@busted/game";
 
 const MIN_PLAYERS = 2;
 

@@ -1,5 +1,5 @@
-import { NO_DICE, NO_GAME } from "@bluff/game/testing";
-import type { Table } from "@bluff/game";
+import { NO_DICE, NO_GAME } from "@busted/game/testing";
+import type { Table } from "@busted/game";
 import { describe, expect, it } from "vitest";
 import { COMPUTER_PLAYERS } from "@/config/computer-players";
 import { liveGames } from "./live-games";

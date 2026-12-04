@@ -9,7 +9,7 @@ import { Avatar } from "@/components/shared/avatar";
 import { DieFace } from "@/components/shared/die";
 import { useCalmMotion } from "@/hooks/use-calm-motion";
 import { useSoundOn } from "@/hooks/use-sound-on";
-import type { Bid, Face } from "@bluff/game";
+import type { Bid, Face } from "@busted/game";
 import { tableCopy } from "../copy";
 import type { OwnDice } from "../hooks/use-own-dice";
 import { ComputerTag } from "./computer-tag";

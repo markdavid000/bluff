@@ -15,16 +15,16 @@ describe("robots", () => {
   it("lets search engines in on production", async () => {
     const rules = await robotsFor({
       VERCEL_ENV: "production",
-      VERCEL_PROJECT_PRODUCTION_URL: "bluff.vercel.app",
+      VERCEL_PROJECT_PRODUCTION_URL: "busted-game.vercel.app",
     });
     expect(rules.rules).toEqual({ userAgent: "*", allow: "/" });
-    expect(rules.sitemap).toBe("https://bluff.vercel.app/sitemap.xml");
+    expect(rules.sitemap).toBe("https://busted-game.vercel.app/sitemap.xml");
   });
 
   it("keeps staging and previews out of search engines", async () => {
     const rules = await robotsFor({
       VERCEL_ENV: "preview",
-      VERCEL_BRANCH_URL: "bluff-git-staging.vercel.app",
+      VERCEL_BRANCH_URL: "busted-game-git-staging.vercel.app",
     });
     expect(rules.rules).toEqual({ userAgent: "*", disallow: "/" });
   });

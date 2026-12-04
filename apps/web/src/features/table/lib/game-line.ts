@@ -1,4 +1,4 @@
-import { isMaximal, type Table } from "@bluff/game";
+import { isMaximal, type Table } from "@busted/game";
 import { tableCopy } from "../copy";
 
 export function gameLine(

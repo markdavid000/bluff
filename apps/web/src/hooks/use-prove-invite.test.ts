@@ -1,4 +1,4 @@
-import { bluffInvitesAbi } from "@bluff/contracts";
+import { bluffInvitesAbi } from "@busted/contracts";
 import { renderHook } from "@testing-library/react";
 import { encodeEventTopics, zeroHash } from "viem";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

@@ -115,7 +115,7 @@ How to write one:
 - Data already on screen stays on screen while it refreshes (`placeholderData: keepPreviousData`). Skeletons show only on first load.
 - Decrypted values (a player's own dice) live only in memory, in the Zama SDK's cache. They are never written to `localStorage`, a URL or a log.
 - Every user or public decryption retries every 2 seconds for up to 30 seconds. Zama's gateway reads a copy of the access list that lags Sepolia by about ten blocks, so a decryption sent straight after a transaction can fail before it syncs. The retry lives in the shared decryption hook and stays inside the action's `waiting` status; players never see the transient failure.
-- Contract addresses and ABIs come from `@bluff/contracts`. No address is typed by hand anywhere else.
+- Contract addresses and ABIs come from `@busted/contracts`. No address is typed by hand anywhere else.
 - Environment variables are read in one typed module in `src/config/`, never with `process.env.X` scattered across files.
 
 ## Action status and feedback
@@ -171,7 +171,7 @@ Every error from the wallet, the contract or the Zama relayer passes through one
 
 ## Plain language
 
-Bluff is for everyone, not only people who know crypto. Player-facing text describes what happens in the game, never the technology behind it.
+Busted is for everyone, not only people who know crypto. Player-facing text describes what happens in the game, never the technology behind it.
 
 - Every player-facing string lives in the feature's `copy.ts` (lint: `react/jsx-no-literals`).
 - `pnpm copy:check` (`scripts/check-copy.mjs`) rejects technical words in `copy.ts` files: transaction, gas, encrypt, decrypt, contract, token, testnet, signature, relayer, and the rest of its list. It also rejects raw addresses and dashes.
@@ -220,7 +220,7 @@ Bluff is for everyone, not only people who know crypto. Player-facing text descr
 ### Contract tests
 
 - Every external function has tests for its success path and **every** revert path.
-- Line coverage of `contracts/` (outside `mocks/`) stays at 95% or more and branch coverage at 90% or more (`pnpm --filter @bluff/contracts coverage:check`, in CI).
+- Line coverage of `contracts/` (outside `mocks/`) stays at 95% or more and branch coverage at 90% or more (`pnpm --filter @busted/contracts coverage:check`, in CI).
 - Slither runs in CI and fails on any finding of medium severity or higher.
 - CI checks every contract's storage layout against the version deployed on Sepolia (`validate-layout:sepolia`, reading `.openzeppelin/sepolia.json`).
 - Tests run against the FHEVM mock (`fhevm.isMock`). Encrypted values are checked by decrypting them in the test with the right signer, and access is checked by proving the wrong signer cannot.

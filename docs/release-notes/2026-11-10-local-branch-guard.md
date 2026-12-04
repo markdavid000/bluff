@@ -7,7 +7,7 @@ scenario-impact: none
 
 # Local branch guard: dev, staging and main are locked on your machine
 
-GitHub only enforces branch protection on private repositories with a paid plan. Until Bluff is public, commits straight to `dev`, `staging` or `main` are refused locally, and VS Code shows a lock on those branches.
+GitHub only enforces branch protection on private repositories with a paid plan. Until Busted is public, commits straight to `dev`, `staging` or `main` are refused locally, and VS Code shows a lock on those branches.
 
 ## Changes
 

@@ -1,4 +1,4 @@
-const KEY = "bluff.kept-fragment";
+const KEY = "busted.kept-fragment";
 
 interface Kept {
   path: string;
@@ -22,7 +22,7 @@ export function keepFragmentFor(path: string, fragment: string) {
   try {
     window.sessionStorage.setItem(KEY, JSON.stringify({ path, fragment }));
   } catch (error) {
-    console.error("Bluff could not keep the end of the link for after sign in.", error);
+    console.error("Busted could not keep the end of the link for after sign in.", error);
   }
 }
 
@@ -33,7 +33,7 @@ export function withKeptFragment(path: string): string {
     kept = JSON.parse(window.sessionStorage.getItem(KEY) ?? "null");
     window.sessionStorage.removeItem(KEY);
   } catch (error) {
-    console.error("Bluff could not read the end of the link it kept.", error);
+    console.error("Busted could not read the end of the link it kept.", error);
   }
   return isKept(kept) && kept.path === path ? `${path}${kept.fragment}` : path;
 }

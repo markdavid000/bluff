@@ -3,7 +3,7 @@ import { type Address, type Hex, isHex } from "viem";
 const BYTES32_LENGTH = 66;
 
 function keyFor(account: Address): string {
-  return `bluff:cash-outs:${account.toLowerCase()}`;
+  return `busted:cash-outs:${account.toLowerCase()}`;
 }
 
 function isRequestId(value: unknown): value is Hex {

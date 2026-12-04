@@ -1,7 +1,7 @@
 "use client";
 
-import { bluffAbi } from "@bluff/contracts";
-import { toTable } from "@bluff/game";
+import { bluffAbi } from "@busted/contracts";
+import { toTable } from "@busted/game";
 import { usePrivy } from "@privy-io/react-auth";
 import { useQuery } from "@tanstack/react-query";
 import { getAbiItem } from "viem";

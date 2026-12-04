@@ -5,7 +5,7 @@ const PHRASE = "test test test test test test test test test test test junk";
 const VALID = {
   BOT_MNEMONIC: PHRASE,
   SEPOLIA_RPC_URL: "https://sepolia.example/v2/key",
-  ALLOWED_ORIGINS: "http://localhost:3000, https://bluff.example",
+  ALLOWED_ORIGINS: "http://localhost:3000, https://busted.example",
 };
 
 describe("readConfig", () => {
@@ -13,7 +13,7 @@ describe("readConfig", () => {
     expect(readConfig(VALID)).toEqual({
       mnemonic: PHRASE,
       rpcUrl: "https://sepolia.example/v2/key",
-      allowedOrigins: ["http://localhost:3000", "https://bluff.example"],
+      allowedOrigins: ["http://localhost:3000", "https://busted.example"],
       maxPlayers: 20,
       port: 8080,
     });

@@ -70,7 +70,7 @@ hardhat --network sepolia <deploy | upgrade …>
 
 ## Verification
 
-- `pnpm --filter @bluff/contracts exec hardhat --network sepolia deploy` without `MNEMONIC` stops with the plain message, without sending anything. `validate-layout` still runs.
+- `pnpm --filter @busted/contracts exec hardhat --network sepolia deploy` without `MNEMONIC` stops with the plain message, without sending anything. `validate-layout` still runs.
 - `pnpm lint` prints no boundaries notice, and a temporary feature import in `src/proxy.ts` is still refused.
 - `pnpm preflight` on Node 24 passes with zero warnings; on another Node major it stops at the first step with the plain message.
 - The docs match the commands, contracts and checks that exist.

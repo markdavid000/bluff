@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import type { Face } from "@bluff/game";
+import type { Face } from "@busted/game";
 
 const PIPS: Record<Face, readonly number[]> = {
   1: [4],

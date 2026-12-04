@@ -52,7 +52,7 @@ rm -rf apps/web/.next
 pnpm build
 
 step "10/10" "Smoke test (production server)"
-pnpm --filter @bluff/web smoke
-pnpm --filter @bluff/bot smoke
+pnpm --filter @busted/web smoke
+pnpm --filter @busted/bot smoke
 
 echo -e "\n${GREEN}All preflight gates passed.${NC}"

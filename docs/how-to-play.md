@@ -1,6 +1,6 @@
-# How to play Bluff
+# How to play Busted
 
-Bluff is a dice game of nerve for 2 to 4 players. A game takes about 10 minutes.
+Busted is a dice game of nerve for 2 to 4 players. A game takes about 10 minutes.
 
 ## The idea
 

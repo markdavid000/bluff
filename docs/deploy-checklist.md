@@ -6,12 +6,12 @@ Everything that has to be set by hand outside the repository before `staging` or
 
 Write these down first; the other steps use them.
 
-| What                   | Example                                       | Where it comes from                            |
-| ---------------------- | --------------------------------------------- | ---------------------------------------------- |
-| Production web address | `https://bluff.vercel.app`                    | Vercel → project → Domains                     |
-| Staging web address    | `https://bluff-git-staging-<team>.vercel.app` | Vercel → the `staging` branch's domain         |
-| Computer service       | `https://<app>.fly.dev`                       | Fly.io app name (see CONTRIBUTING, Deployment) |
-| Local development      | `http://localhost:3002`                       | the port to use locally                        |
+| What                   | Example                                  | Where it comes from                            |
+| ---------------------- | ---------------------------------------- | ---------------------------------------------- |
+| Production web address | `https://busted-game.vercel.app`         | Vercel → project → Domains                     |
+| Staging web address    | `https://busted-game-staging.vercel.app` | Vercel → the `staging` branch's domain         |
+| Computer service       | `https://busted-computer.fly.dev`        | Fly.io app name (see CONTRIBUTING, Deployment) |
+| Local development      | `http://localhost:3002`                  | the port to use locally                        |
 
 ## 2. Vercel environment variables
 
@@ -33,7 +33,7 @@ Anything not listed is refused.
 - **Privy** (dashboard → the app → Configuration → App settings → Domains → Allowed origins): the production address, the staging address and `http://localhost:3002`.
 - **Computer service** (`ALLOWED_ORIGINS` in Fly's dashboard → the app → Secrets): the same three, comma-separated, exactly as typed in the browser (scheme, no trailing slash).
 
-Per-commit preview links (`bluff-<hash>-….vercel.app`) aren't on either list. Sign-in and the computer only work on production, staging and localhost.
+Per-commit preview links (`busted-<hash>-….vercel.app`) aren't on either list. Sign-in and the computer only work on production, staging and localhost.
 
 ## 4. Google sign-in
 

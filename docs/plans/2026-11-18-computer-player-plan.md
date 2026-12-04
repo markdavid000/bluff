@@ -6,11 +6,11 @@ Builds [ADR-2026-11-18-computer-player](../adr/ADR-2026-11-18-computer-player.md
 
 Three, each usable on its own and each through `pnpm preflight`:
 
-| PR      | Delivers                                                                                                                                       | Usable result                                            |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| **8-1** | `packages/game` (`@bluff/game`): the bid rules, odds, table mapper and keeper duty moved out of `apps/web`, with the `Face` type               | Same app, one copy of the rules; nothing visible changes |
-| **8-2** | `apps/bot` (`@bluff/bot`): the wallet pool, `/seat`, `/health`, the seat lifecycle, turns, strategy and keeper; esbuild bundle; Railway config | The service plays full games against a human on Sepolia  |
-| **8-3** | `apps/web`: Play the computer, Play now renamed Quick play, the Computer badge, `NEXT_PUBLIC_BOT_URL`, the waking and refusal toasts           | Anyone can play the computer from the lobby              |
+| PR      | Delivers                                                                                                                                        | Usable result                                            |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| **8-1** | `packages/game` (`@busted/game`): the bid rules, odds, table mapper and keeper duty moved out of `apps/web`, with the `Face` type               | Same app, one copy of the rules; nothing visible changes |
+| **8-2** | `apps/bot` (`@busted/bot`): the wallet pool, `/seat`, `/health`, the seat lifecycle, turns, strategy and keeper; esbuild bundle; Railway config | The service plays full games against a human on Sepolia  |
+| **8-3** | `apps/web`: Play the computer, Play now renamed Quick play, the Computer badge, `NEXT_PUBLIC_BOT_URL`, the waking and refusal toasts            | Anyone can play the computer from the lobby              |
 
 ## Step 0: spike (before 8-1, about 30 minutes, nothing kept)
 
@@ -25,14 +25,14 @@ The result is recorded in 8-2's PR description. If any step fails, stop and revi
 
 ## 8-1: `packages/game`
 
-- **`packages/game/package.json`:** `@bluff/game`, private, `type: module`, exports `./src/index.ts`, and depends on `@bluff/contracts`. Scripts: `lint`, `typecheck`, `test` (Vitest).
+- **`packages/game/package.json`:** `@busted/game`, private, `type: module`, exports `./src/index.ts`, and depends on `@busted/contracts`. Scripts: `lint`, `typecheck`, `test` (Vitest).
 - **Move, keeping their history (`git mv`), with their tests:**
   - `apps/web/src/lib/bid-rules.ts`;
   - `apps/web/src/lib/bid-odds.ts`;
   - `apps/web/src/features/table/lib/table-view.ts`;
   - `apps/web/src/features/table/lib/keeper-duty.ts`.
 - **`Face`:** `src/face.ts` takes the type out of `dice-physics.ts`, which then imports it. The name stays `Face`, since `DieFace` is already a component in `components/shared/die.tsx`.
-- **The web app:** every importer switches to `@bluff/game`, and `transpilePackages` gains `@bluff/game`.
+- **The web app:** every importer switches to `@busted/game`, and `transpilePackages` gains `@busted/game`.
 - **Gates:** knip and the boundaries lint config learn the new package.
 - **Tests:** the moved tests pass unchanged, and the full web suite passes.
 
@@ -55,7 +55,7 @@ apps/bot/
 │   ├── keeper.ts          shared keeperDuty, staggered, still-due check, public reveal
 │   └── log.ts             JSON lines, with no dice, secrets or keys
 ├── build.mjs              esbuild bundle → dist/main.js
-├── package.json           @bluff/bot; esbuild pinned
+├── package.json           @busted/bot; esbuild pinned
 └── scripts/smoke.sh       the bundle loads and refuses to start without its settings
 ```
 
@@ -82,5 +82,5 @@ apps/bot/
 ## Removed
 
 - **Moved, not copied:** `apps/web`'s `bid-rules.ts`, `bid-odds.ts`, `table-view.ts` and `keeper-duty.ts`, with their tests.
-- **The `Face` type in `dice-physics.ts`,** now in `@bluff/game`.
+- **The `Face` type in `dice-physics.ts`,** now in `@busted/game`.
 - **The superseded plan section** [2026-11-11-web-app-plan.md, section 10](2026-11-11-web-app-plan.md#10-the-computer-player) gets a one-line pointer to this plan.

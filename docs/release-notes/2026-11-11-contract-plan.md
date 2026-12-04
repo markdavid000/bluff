@@ -7,7 +7,7 @@ scenario-impact: none
 
 # Contract plan and the chips decision
 
-The plan for Bluff's contracts and a proposed decision on how chips and buy-ins work. No code changes.
+The plan for Busted's contracts and a proposed decision on how chips and buy-ins work. No code changes.
 
 ## Changes
 

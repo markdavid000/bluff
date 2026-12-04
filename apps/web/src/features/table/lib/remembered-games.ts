@@ -7,7 +7,7 @@ export interface GameLogMemory {
 }
 
 function keyFor(account: string): string {
-  return `bluff:games:${account.toLowerCase()}`;
+  return `busted:games:${account.toLowerCase()}`;
 }
 
 function isDigits(value: unknown): value is string {

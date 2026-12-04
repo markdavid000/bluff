@@ -1,6 +1,6 @@
 "use client";
 
-import { chipFaucetAbi } from "@bluff/contracts";
+import { chipFaucetAbi } from "@busted/contracts";
 import { useState } from "react";
 import type { Address } from "viem";
 import { useReadContracts } from "wagmi";

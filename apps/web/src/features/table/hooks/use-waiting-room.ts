@@ -1,6 +1,6 @@
 "use client";
 
-import { bluffAbi } from "@bluff/contracts";
+import { bluffAbi } from "@busted/contracts";
 import { usePrivy } from "@privy-io/react-auth";
 import { useQueryClient } from "@tanstack/react-query";
 import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";
@@ -27,7 +27,7 @@ import { tableCopy } from "../copy";
 import { useComputerArrival } from "./use-computer-arrival";
 import { computerSatAt, rememberComputerAt } from "../lib/remembered-computer";
 import { type Role, nextStep } from "../lib/next-step";
-import { COMPUTER_WAIT_MS, type Table, freeSeats, notReady } from "@bluff/game";
+import { COMPUTER_WAIT_MS, type Table, freeSeats, notReady } from "@busted/game";
 import { useInviteCode } from "./use-invite-code";
 import { useLinkInvite } from "./use-link-invite";
 import { isNotTableRead, useTable } from "./use-table";

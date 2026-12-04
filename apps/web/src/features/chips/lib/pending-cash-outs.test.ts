@@ -31,7 +31,7 @@ describe("pending cash outs", () => {
 
   it("ignores saved values that are not cash outs", () => {
     window.localStorage.setItem(
-      `bluff:cash-outs:${ALICE}`,
+      `busted:cash-outs:${ALICE}`,
       JSON.stringify([FIRST, "0x12", 7, "not hex"])
     );
     expect(rememberedCashOuts(ALICE)).toEqual([FIRST]);

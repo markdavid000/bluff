@@ -1,4 +1,4 @@
-import { chipFaucetAbi, chipTokenAbi } from "@bluff/contracts";
+import { chipFaucetAbi, chipTokenAbi } from "@busted/contracts";
 import { renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetBlocks, newestBlock } from "@/lib/block-clock";
@@ -146,7 +146,7 @@ describe("useSendMove", () => {
     );
   });
 
-  it("pays for moves from a wallet Bluff made, without switching anything", async () => {
+  it("pays for moves from a wallet Busted made, without switching anything", async () => {
     embedded = true;
     walletChainId = undefined;
     const { result } = renderHook(() => useSendMove());

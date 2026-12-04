@@ -1,4 +1,4 @@
-import { type Bid, type Face, bidChance, countMatching, legalBids } from "@bluff/game";
+import { type Bid, type Face, bidChance, countMatching, legalBids } from "@busted/game";
 
 export const STRATEGY = { callBelow: 0.35, openFrom: 0.5, bluffShare: 0.15 } as const;
 

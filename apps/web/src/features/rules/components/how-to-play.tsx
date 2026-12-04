@@ -1,4 +1,4 @@
-import type { Face } from "@bluff/game";
+import type { Face } from "@busted/game";
 import { cn } from "cn";
 import type { ReactNode } from "react";
 import { DieFace } from "@/components/shared/die";

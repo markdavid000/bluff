@@ -1,6 +1,6 @@
 "use client";
 
-import { chipFaucetAbi } from "@bluff/contracts";
+import { chipFaucetAbi } from "@busted/contracts";
 import { useEffect, useState } from "react";
 import { contracts } from "@/config/chain";
 import { useAction } from "@/hooks/use-action";

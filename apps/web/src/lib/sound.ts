@@ -36,7 +36,7 @@ export function createSoundBoard<Name extends string>(
     const loading = fetchAudio(sources[name].url)
       .then((data) => audio.decodeAudioData(data))
       .catch((error: unknown) => {
-        console.warn(`Bluff could not load the "${name}" sound.`, error);
+        console.warn(`Busted could not load the "${name}" sound.`, error);
         buffers.delete(name);
         return null;
       });
