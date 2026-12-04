@@ -21,9 +21,12 @@ describe("remembered games", () => {
   });
 
   it("starts over when what was saved can't be read", () => {
-    window.localStorage.setItem(`bluff:games:${ME}`, "{not json");
+    window.localStorage.setItem(`busted:games:${ME}`, "{not json");
     expect(rememberedGames(ME)).toBeNull();
-    window.localStorage.setItem(`bluff:games:${ME}`, JSON.stringify({ searchedTo: "x", joins: 4 }));
+    window.localStorage.setItem(
+      `busted:games:${ME}`,
+      JSON.stringify({ searchedTo: "x", joins: 4 })
+    );
     expect(rememberedGames(ME)).toBeNull();
   });
 });

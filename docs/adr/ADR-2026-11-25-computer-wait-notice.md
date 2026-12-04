@@ -33,7 +33,7 @@ A live "the computer leaves in 3:12" timer. Rejected: the web can only estimate 
 
 **Option A.**
 
-1. **One number, shared.** `PARKING_LIMIT_MS` moves from `apps/bot/src/seat-intent.ts` to `@bluff/game` as `COMPUTER_WAIT_MS`. The service uses it as before, and the web reads the same value for its wording, so the two can't drift.
+1. **One number, shared.** `PARKING_LIMIT_MS` moves from `apps/bot/src/seat-intent.ts` to `@busted/game` as `COMPUTER_WAIT_MS`. The service uses it as before, and the web reads the same value for its wording, so the two can't drift.
 2. **While it waits:** when a computer is seated at a table that is still waiting, the waiting room shows one quiet line under the status line: "{name} waits about 5 minutes for the game to start." The minutes come from `COMPUTER_WAIT_MS`.
 3. **When it leaves:**
    - `noticeFor` gives a `PlayerLeft` by a computer at a waiting table its own sentence: "{name} left because the game didn't start." Watchers and the game in play are unchanged.
@@ -61,7 +61,7 @@ A live "the computer leaves in 3:12" timer. Rejected: the web can only estimate 
 
 - **Better:** the computer's leaving is explained before and when it happens, and the player can get a computer back in one press instead of starting over.
 - **Unchanged:** the 5-minute rule, the service's API and seat rules, and the contracts. Watchers see what they did before.
-- **Moved:** `PARKING_LIMIT_MS` leaves `apps/bot`; the service imports `COMPUTER_WAIT_MS` from `@bluff/game`.
+- **Moved:** `PARKING_LIMIT_MS` leaves `apps/bot`; the service imports `COMPUTER_WAIT_MS` from `@busted/game`.
 - **Limit:** "a computer left" is remembered only for the current visit to the table page. After a reload, the empty seat shows the invite seat again, and the player can still use Copy invite link or go back to the lobby.
 - **Packages:** none added or removed.
 

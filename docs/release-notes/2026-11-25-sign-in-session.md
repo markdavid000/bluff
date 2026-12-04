@@ -12,7 +12,7 @@ A returning player whose first try at getting in failed can now press a button a
 ## What went wrong
 
 1. **Stuck on "Signing you in…".** A player already signed in with Privy whose automatic entry failed once (a session error, a name read failing) got the error and the buttons back. Pressing one called Privy's `login()` or `initOAuth()`, which do nothing for someone already signed in, and the entry effect never ran again. The screen stayed busy with every button disabled.
-2. **No quiet refresh.** The `bluff-session` cookie lived exactly as long as its token (one hour), so the browser deleted it as the token expired. The guard saw no cookie, called it invalid, and sent everyone to `/sign-in` instead of `/refresh`.
+2. **No quiet refresh.** The `busted-session` cookie lived exactly as long as its token (one hour), so the browser deleted it as the token expired. The guard saw no cookie, called it invalid, and sent everyone to `/sign-in` instead of `/refresh`.
 3. **Generic wallet errors.** An own wallet with no Sepolia ETH, or a locked, disconnected or switched MetaMask, showed "Something went wrong".
 4. **Sign out.** A failed sign out said "We could not sign you in". A good one toasted "You are signed out" on the landing page, which has no toaster, while the welcome gate raced it to `/sign-in` and `DELETE /api/session` went out up to four times (sign out, session keeper, and the gate on each render).
 5. **`/profile`** was guarded by the proxy matcher, the route guard and the smoke test, but no such page exists.

@@ -24,9 +24,9 @@ const vercel: SiteEnv = {
 };
 
 export const siteConfig = {
-  name: "Bluff",
+  name: "Busted",
   description: "A dice game of nerve. Roll in secret, bid boldly, and call out the liars.",
   url: siteUrl(vercel),
   isProduction: isProductionSite(vercel),
-  repository: "https://github.com/markdavid000/bluff",
+  repository: "https://github.com/markdavid000/busted",
 } as const;

@@ -30,7 +30,7 @@ export const DEFAULT_SETTINGS: Settings = {
   boardPicked: false,
 };
 
-const STORAGE_KEY = "bluff.settings";
+const STORAGE_KEY = "busted.settings";
 
 type Listener = () => void;
 
@@ -67,7 +67,7 @@ function read(storage: Storage | null): Settings {
     const parsed: unknown = JSON.parse(raw);
     return isRecord(parsed) ? fromSaved(parsed) : DEFAULT_SETTINGS;
   } catch (error) {
-    console.warn("Bluff could not read saved settings; using the defaults for now.", error);
+    console.warn("Busted could not read saved settings; using the defaults for now.", error);
     return DEFAULT_SETTINGS;
   }
 }
@@ -90,7 +90,7 @@ export function createSettingsStore(storage: Storage | null) {
           storage.setItem(STORAGE_KEY, JSON.stringify(current));
         } catch (error) {
           console.warn(
-            "Bluff could not save settings; they will last until the page closes.",
+            "Busted could not save settings; they will last until the page closes.",
             error
           );
         }
@@ -108,7 +108,7 @@ function browserStorage(): Storage | null {
     return window.localStorage;
   } catch (error) {
     console.warn(
-      "Bluff cannot use browser storage; settings will last until the page closes.",
+      "Busted cannot use browser storage; settings will last until the page closes.",
       error
     );
     return null;

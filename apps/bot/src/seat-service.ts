@@ -1,4 +1,4 @@
-import type { Table } from "@bluff/game";
+import type { Table } from "@busted/game";
 import { type Address, formatEther } from "viem";
 import { MoveRefused, MoveReverted, TableMissing } from "./chain-errors";
 import type { Log } from "./log";

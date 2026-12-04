@@ -7,7 +7,7 @@ import {
   legalBids,
   quickPicks,
   type Face,
-} from "@bluff/game";
+} from "@busted/game";
 
 export function lowestFor(face: BidFace, current: Bid | null): number {
   if (current === null) return 1;

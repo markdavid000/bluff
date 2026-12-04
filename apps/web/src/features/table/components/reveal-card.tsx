@@ -6,7 +6,7 @@ import { ActionButton } from "@/components/shared/action-button";
 import { DieFace } from "@/components/shared/die";
 import { PatternFrame } from "@/components/shared/pattern-band";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import type { Face } from "@bluff/game";
+import type { Face } from "@busted/game";
 import { tableCopy } from "../copy";
 
 interface RevealRow {
@@ -56,7 +56,7 @@ export function RevealCard({
                     : "border-seat-green text-seat-green-text"
                 )}
               >
-                {shown.outcome === "caught" ? tableCopy.bluffCaught : tableCopy.bidHolds}
+                {shown.outcome === "caught" ? tableCopy.busted : tableCopy.bidHolds}
               </DialogTitle>
               <DialogDescription className="text-base">
                 {tableCopy.roundResult(shown.count, faceWord(shown.face))}{" "}

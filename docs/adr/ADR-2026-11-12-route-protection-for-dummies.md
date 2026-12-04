@@ -4,20 +4,20 @@
 
 ## What is being decided
 
-How Bluff makes sure nobody can open a game page without signing in, not even for a split second.
+How Busted makes sure nobody can open a game page without signing in, not even for a split second.
 
 ## How it works
 
 Think of a club with a bouncer at the door.
 
 - **Signing in** happens with Google, email or your own wallet, through Privy, as agreed before. Privy hands your browser a short pass that proves who you are.
-- **Bluff's bouncer** checks that pass once, then gives you a Bluff wristband: a secure cookie that only our server can read and nothing on the page can tamper with.
+- **Busted's bouncer** checks that pass once, then gives you a Busted wristband: a secure cookie that only our server can read and nothing on the page can tamper with.
 - **Every time you open a game page,** the bouncer checks your wristband before showing you anything. No wristband means you go to the sign-in page, and after signing in you're taken straight back to where you were going.
 - **Wristbands last an hour** and renew themselves quietly while you play. If you come back after a long break, the app renews it for you without asking you to sign in again, unless you signed out.
 
 ## What's open and what's locked
 
-- **Open to anyone:** the front page, how to play, and how Bluff stays fair.
+- **Open to anyone:** the front page, how to play, and how Busted stays fair.
 - **Locked:** the lobby, your profile, the welcome page, and every table, including watching other people's games. (Earlier we said watching needed no sign-in; this changes that. Signing in with Google takes a few seconds.)
 
 ## Why not just use Privy's own cookie?

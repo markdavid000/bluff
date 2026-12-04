@@ -58,7 +58,7 @@ describe("RevealCard", () => {
 
   it("stamps the outcome and says who loses a die", () => {
     render(<RevealCard reveal={reveal} onContinue={vi.fn()} />);
-    expect(screen.getByRole("dialog", { name: tableCopy.bluffCaught })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: tableCopy.busted })).toBeInTheDocument();
     expect(
       screen.getByText(`${tableCopy.roundResult(4, "five")} ${tableCopy.lostADie("Ada")}`)
     ).toBeInTheDocument();

@@ -1,7 +1,7 @@
 "use client";
 
 import { useReducer, useRef } from "react";
-import type { Face } from "@bluff/game";
+import type { Face } from "@busted/game";
 import type { Throw, Vector } from "@/lib/dice-geometry";
 import type * as DicePhysicsModule from "@/lib/dice-physics";
 import { seededRandom } from "@/lib/random";

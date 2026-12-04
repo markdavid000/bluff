@@ -7,12 +7,12 @@ scenario-impact: needs_automation
 
 # A Privacy page, so Google sign-in can open to everyone
 
-Bluff now has a plain-language Privacy page at `/privacy`. It explains:
+Busted now has a plain-language Privacy page at `/privacy`. It explains:
 
 - how signing in works;
 - what everyone can see in the public game record, and that dice and chip balances stay hidden;
 - what stays on your device, and the single sign-in cookie;
-- the services Bluff relies on, what we never do, and how to get in touch.
+- the services Busted relies on, what we never do, and how to get in touch.
 
 Google won't publish the sign-in screen without a privacy policy link, so this unblocks Google sign-in for players and judges ([ADR](../adr/ADR-2026-12-02-privacy-page.md)).
 

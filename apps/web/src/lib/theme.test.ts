@@ -17,7 +17,7 @@ describe("the theme set before the page draws", () => {
   function boot(saved: string | null, deviceIsDark: boolean) {
     document.documentElement.className = "";
     window.localStorage.clear();
-    if (saved !== null) window.localStorage.setItem("bluff.settings", saved);
+    if (saved !== null) window.localStorage.setItem("busted.settings", saved);
     window.matchMedia = (query: string) =>
       ({ matches: deviceIsDark && query.includes("dark") }) as MediaQueryList;
     new Function(THEME_BOOT_SCRIPT)();

@@ -1,4 +1,4 @@
-import { COMPUTER_WAIT_MS, type KeeperAction, type Table, keeperDuty } from "@bluff/game";
+import { COMPUTER_WAIT_MS, type KeeperAction, type Table, keeperDuty } from "@busted/game";
 
 export type SeatIntent =
   | { kind: "done" }

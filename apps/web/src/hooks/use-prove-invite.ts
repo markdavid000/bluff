@@ -1,6 +1,6 @@
 "use client";
 
-import { bluffInvitesAbi } from "@bluff/contracts";
+import { bluffInvitesAbi } from "@busted/contracts";
 import { usePrivy } from "@privy-io/react-auth";
 import { useDecryptPublicValues, useEncrypt } from "@zama-fhe/react-sdk";
 import { type Address, isAddressEqual, parseEventLogs, zeroHash } from "viem";

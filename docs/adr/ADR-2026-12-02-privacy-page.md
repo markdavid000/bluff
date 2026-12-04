@@ -10,10 +10,10 @@ Google sign-in uses the maintainer's own OAuth client (Google Cloud project `blu
 
 On 2026-12-02 the Branding page was completed except one field: the app name is "Bluff", the home page is `https://bluffdice.vercel.app`, and the authorised domains are `privy.io` and `bluffdice.vercel.app`. **Publish app** stays disabled because the **privacy policy link** is empty. Google requires a public privacy policy, on an authorised domain, before an External app can be published.
 
-Bluff has no privacy page. What the app actually handles, from the code:
+Busted has no privacy page. What the app actually handles, from the code:
 
 - **Privy:** sign-in by Google, email or an own wallet. Privy holds the email address and the embedded wallet keys.
-- **The `bluff-session` cookie** (`app/api/session/route.ts`): a signed token holding the Privy user id, used only to guard the game pages.
+- **The `busted-session` cookie** (`app/api/session/route.ts`): a signed token holding the Privy user id, used only to guard the game pages.
 - **Browser storage** on the player's device: settings and theme (`lib/settings-store.ts`, `lib/theme.ts`), remembered games and computer tables (`features/table/lib`), and unfinished cash outs (`features/chips/lib/pending-cash-outs.ts`).
 - **Sepolia, which is public:** wallet addresses, nicknames, avatars, table seats, bids and game results. Dice stay encrypted; only their owner can read them until a reveal.
 - **Services that see requests:**
@@ -43,8 +43,8 @@ Add judges one by one as test users (100 at most). Judges aren't known in advanc
 - **Route:** `app/(learn)/privacy/page.tsx`, with `pageMetadata({ title: "Privacy", path: "/privacy" })`.
 - **Feature:** a new `features/privacy` with `components/privacy-page.tsx`, `copy.ts` and `index.ts`. It's static text, so there are no hooks.
 - **Sections, in plain language** (wording in `copy.ts`, checked by `pnpm copy:check`):
-  1. what Bluff is (a game on a test network, with practice chips of no money value);
-  2. signing in (Privy; Google or email; what Bluff receives);
+  1. what Busted is (a game on a test network, with practice chips of no money value);
+  2. signing in (Privy; Google or email; what Busted receives);
   3. what's public on the chain, including that hidden dice stay hidden;
   4. what's kept on your device, and how to clear it;
   5. the one sign-in cookie;

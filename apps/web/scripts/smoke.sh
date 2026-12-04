@@ -66,7 +66,7 @@ echo "landing first-load JavaScript: ${LANDING_KB} KB gzipped (limit ${LANDING_L
 
 for route in "${GUARDED_ROUTES[@]}"; do
   expected="/sign-in?next=$(node -e 'process.stdout.write(encodeURIComponent(process.argv[1]))' "$route")"
-  for cookie in "" "bluff-session=forged.not.valid"; do
+  for cookie in "" "busted-session=forged.not.valid"; do
     result="$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 30 ${cookie:+-H "Cookie: $cookie"} "$BASE$route")"
     status="${result%% *}"
     location="${result#* }"

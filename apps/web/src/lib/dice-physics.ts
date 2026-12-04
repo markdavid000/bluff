@@ -1,5 +1,5 @@
 import { Body, Box, Material, ContactMaterial, Plane, Quaternion, Vec3, World } from "cannon-es";
-import type { Face } from "@bluff/game";
+import type { Face } from "@busted/game";
 import {
   DIE_SIZE,
   type DieFrame,

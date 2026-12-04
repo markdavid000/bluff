@@ -1,13 +1,13 @@
 "use client";
 
-import { bluffAbi } from "@bluff/contracts";
+import { bluffAbi } from "@busted/contracts";
 import { BaseError, ContractFunctionRevertedError } from "viem";
 import { useEffect, useState } from "react";
 import { useReadContract } from "wagmi";
 import { contracts } from "@/config/chain";
 import { useBlockClock } from "@/hooks/use-block-clock";
 import { forgetLeftTable, useHasLeftTable } from "@/hooks/use-left-tables";
-import { type Table, toTable } from "@bluff/game";
+import { type Table, toTable } from "@busted/game";
 
 const READ_ATTEMPTS = 4;
 

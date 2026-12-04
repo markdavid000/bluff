@@ -1,6 +1,6 @@
 "use client";
 
-import { chipFaucetAbi } from "@bluff/contracts";
+import { chipFaucetAbi } from "@busted/contracts";
 import { usePrivy } from "@privy-io/react-auth";
 import { useQueryClient } from "@tanstack/react-query";
 import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";

@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { ContractFunctionExecutionError, UserRejectedRequestError, encodeErrorResult } from "viem";
-import { bluffAbi } from "@bluff/contracts";
+import { bluffAbi } from "@busted/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { errorCopy } from "@/lib/copy";
 import { type Notice, onNotice } from "@/lib/notify";

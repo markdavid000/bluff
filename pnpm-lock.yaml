@@ -52,10 +52,10 @@ importers:
 
   apps/bot:
     dependencies:
-      '@bluff/contracts':
+      '@busted/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@bluff/game':
+      '@busted/game':
         specifier: workspace:*
         version: link:../../packages/game
       '@zama-fhe/sdk':
@@ -95,10 +95,10 @@ importers:
 
   apps/web:
     dependencies:
-      '@bluff/contracts':
+      '@busted/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@bluff/game':
+      '@busted/game':
         specifier: workspace:*
         version: link:../../packages/game
       '@privy-io/react-auth':
@@ -331,7 +331,7 @@ importers:
 
   packages/game:
     dependencies:
-      '@bluff/contracts':
+      '@busted/contracts':
         specifier: workspace:*
         version: link:../contracts
       viem:
@@ -2880,9 +2880,6 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
-
-  '@rolldown/pluginutils@1.1.0':
-    resolution: {integrity: sha512-K+NU2HDCEem4sClgHH4ZZXwdJeNFkJo+hRk479DIwdIviAPN2hFJH1KHHwg8CxHQXvi0M5XY4deTXINfIiSG6w==}
 
   '@rolldown/pluginutils@1.1.1':
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
@@ -11556,8 +11553,6 @@ snapshots:
   '@rolldown/binding-win32-x64-msvc@1.2.18':
     optional: true
 
-  '@rolldown/pluginutils@1.1.0': {}
-
   '@rolldown/pluginutils@1.1.1': {}
 
   '@rtsao/scc@1.1.0': {}
@@ -16944,7 +16939,7 @@ snapshots:
   rolldown@1.2.18:
     dependencies:
       '@oxc-project/types': 0.156.0
-      '@rolldown/pluginutils': 1.1.0
+      '@rolldown/pluginutils': 1.1.1
     optionalDependencies:
       '@rolldown/binding-android-arm-eabi': 1.2.18
       '@rolldown/binding-android-arm64': 1.2.18

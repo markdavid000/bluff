@@ -1,11 +1,11 @@
-# How the Bluff project is set up, in plain English
+# How the Busted project is set up, in plain English
 
 - **Status:** Approved
 - **Technical version:** [ADR-2026-11-10-project-foundation.md](ADR-2026-11-10-project-foundation.md)
 
 ## What is the problem?
 
-Bluff has two halves: the game rules that run on the blockchain, and the website people play on. We need to decide where each half lives, which tools build them, and what checks keep the code clean, with about five weeks to the competition deadline.
+Busted has two halves: the game rules that run on the blockchain, and the website people play on. We need to decide where each half lives, which tools build them, and what checks keep the code clean, with about five weeks to the competition deadline.
 
 ## What are we doing about it?
 

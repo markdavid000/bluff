@@ -5,9 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ONE_CHIP } from "@/lib/chips";
 import { tableLink } from "@/lib/table-links";
 import { tableCopy } from "../copy";
-import type { Table } from "@bluff/game";
+import type { Table } from "@busted/game";
 import { useWaitingRoom } from "./use-waiting-room";
-import { NO_DICE, NO_GAME } from "@bluff/game/testing";
+import { NO_DICE, NO_GAME } from "@busted/game/testing";
 import { COMPUTER_PLAYERS } from "@/config/computer-players";
 
 vi.mock("@/config/env", () => ({

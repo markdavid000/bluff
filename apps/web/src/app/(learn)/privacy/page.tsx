@@ -5,7 +5,7 @@ import { PrivacyPage } from "@/features/privacy";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description:
-    "What Bluff knows about you: signing in, what everyone can see, what stays on your device, and what we never do.",
+    "What Busted knows about you: signing in, what everyone can see, what stays on your device, and what we never do.",
   path: "/privacy",
 });
 
